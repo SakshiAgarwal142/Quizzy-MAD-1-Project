@@ -1,0 +1,88 @@
+{% block search %}
+<div class="content">
+    <!-- Search and Filter Bar -->
+    <div class="search-filter-bar"> 
+        {% if current_page == 'subjects' %}
+            <div class="filter-dropdown">
+                <select name="filter" aria-label="Filter by subjects">
+                    <option value="name" {% if filter == 'name' %}selected{% endif %}>Subject Name</option>
+                    <option value="chapter" {% if filter == 'chapter' %}selected{% endif %}>Chapter Name</option>
+                    <option value="id" {% if filter == 'id' %}selected{% endif %}>Subject ID</option>
+                </select>
+            </div>
+            <div class="search-box">
+                <input type="text" name="search_query" placeholder="Search here..." aria-label="Search" value="{{ search_query }}">
+                <button type="submit">Search</button>
+            </div>
+
+        {% elif current_page == 'users' %}
+            <div class="filter-dropdown">
+                <select name="filter" aria-label="Filter by users">
+                    <option value="username" {% if filter == 'username' %}selected{% endif %}>Username</option>
+                    <option value="email" {% if filter == 'email' %}selected{% endif %}>Email</option>
+                    <option value="full_name" {% if filter == 'full_name' %}selected{% endif %}>Full Name</option>
+                    <option value="qualification" {% if filter == 'qualification' %}selected{% endif %}>Qualification</option>
+                </select>
+            </div>
+            <div class="search-box">
+                <input type="text" name="search_query" placeholder="Search here..." aria-label="Search" value="{{ search_query }}">
+                <button type="submit">Search</button>
+            </div>
+
+        {% elif current_page == 'quizzes' %}
+            {% if current_user.is_admin %}
+                <div class="filter-dropdown">
+                    <select name="filter" aria-label="Filter by quizzes">
+                        <option value="difficulty" {% if filter == 'difficulty' %}selected{% endif %}>Difficulty Level</option>
+                        <option value="chapter" {% if filter == 'chapter' %}selected{% endif %}>Chapter</option>
+                        <option value="subject" {% if filter == 'subject' %}selected{% endif %}>Subject</option>
+                    </select>
+                </div>
+                <div class="search-box">
+                    <input type="text" name="search_query" placeholder="Search here..." aria-label="Search" value="{{ search_query }}">
+                    <button type="submit">Search</button>
+                </div>
+            {% else %}
+                <div class="filter-dropdown">
+                    <select name="filter" aria-label="Filter by quizzes">
+                        <option value="chapter" {% if filter == 'chapter' %}selected{% endif %}>Chapter</option>
+                        <option value="num_questions" {% if filter == 'num_questions' %}selected{% endif %}>No. of Questions</option>
+                    </select>
+                </div>
+                <div class="search-box">
+                    <input type="text" name="search_query" placeholder="Search here..." aria-label="Search" value="{{ search_query }}">
+                    <button type="submit">Search</button>
+                </div>
+            {% endif %}
+
+        {% elif current_page == 'questions' %}
+            <div class="filter-dropdown">
+                <select name="filter" aria-label="Filter by questions">
+                    <option value="subject" {% if filter == 'subject' %}selected{% endif %}>Subject</option>
+                    <option value="chapter" {% if filter == 'chapter' %}selected{% endif %}>Chapter</option>
+                    <option value="difficulty" {% if filter == 'difficulty' %}selected{% endif %}>Difficulty Level</option>
+                </select>
+            </div>
+            <div class="search-box">
+                <input type="text" name="search_query" placeholder="Search here..." aria-label="Search" value="{{ search_query }}">
+                <button type="submit">Search</button>
+            </div>
+
+        {% elif current_page == 'attempted_quizzes' %}
+            <div class="filter-dropdown">
+                <select name="filter" aria-label="Filter by attempted quizzes">
+                    <option value="chapter" {% if filter == 'chapter' %}selected{% endif %}>Chapter Name</option>
+                </select>
+            </div>
+            <div class="search-box">
+                <input type="text" name="search_query" placeholder="Search here..." aria-label="Search" value="{{ search_query }}">
+                <button type="submit">Search</button>
+            </div>
+
+        {% endif %}
+      
+</div>
+{% endblock %}
+
+
+

@@ -1,0 +1,32 @@
+{% extends 'macros/base.html' %}
+
+{% block style %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css')}}">
+<style>
+    /* Footer */
+footer {
+    margin-top: auto;
+    text-align: center;
+    padding: 10px;
+    background: #4d0d99;
+    color: #fff;
+}
+
+footer p {
+    font-size: 0.9rem;
+}
+
+footer span {
+    color: red;
+}
+</style>
+{% endblock %}
+
+{% block header %}{% endblock %}
+{% block sidebar %}{% endblock %}
+{% block search %}{% endblock %}
+{% block content %}
+    <h1>Welcome to the Home Page</h1>
+    <p><a href="/login">Login</a></p>
+    <p><a href="/register">Register</a></p>
+{% endblock %}

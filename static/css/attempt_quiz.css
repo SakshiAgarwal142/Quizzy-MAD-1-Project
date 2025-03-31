@@ -1,0 +1,170 @@
+/* ✅ General Styles */
+body {
+    background-color: #E3D5F5; /* Lightest Tint */
+    color: #250556; /* Darkest Shade */
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+h2 {
+    text-align: center;
+    font-weight: bold;
+    color: #3E0A7D; /* Darker Purple */
+    margin-top: 10px;
+    margin-bottom: 7px; /* Increased spacing */
+}
+
+h4 {
+    margin-top: 8px;
+    font-size: 20px;
+    font-weight: 900;
+    margin-bottom: 20px;
+}
+
+/* ✅ Flash Messages */
+.flash-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    position: fixed;
+    top: 10px;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+}
+
+.flash-message {
+    padding: 15px;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+/* ✅ Centered Quiz Layout */
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 25px;
+    flex: 1;
+}
+
+/* ✅ Quiz Header */
+.bg-light {
+    background-color: #C2A3E0 !important; /* Lighter Purple */
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 30px; /* More spacing */
+}
+
+.text-primary {
+    color: #4D0D99 !important; /* Base Color */
+    font-weight: bold;
+}
+
+/* ✅ Timer, Total Marks, and Deadline */
+.badge {
+    font-size: 14px;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.bg-secondary { background-color: #8C54B6 !important; } /* Muted Violet */
+.bg-danger { background-color: #A87BCB !important; } /* Lavender Shade */
+.bg-success { background-color: #198754 !important; } /* Green */
+
+/* ✅ Question Card */
+.question-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    margin-bottom: 25px; /* Increased spacing */
+    position: relative;
+}
+
+/* ✅ Radio Buttons */
+.form-check {
+    background: #E3D5F5; /* Lightest Tint */
+    padding: 10px;
+    border-radius: 8px;
+    margin: 10px 0;
+    transition: background 0.3s ease-in-out;
+}
+
+.form-check:hover {
+    background: #C2A3E0; /* Lighter Purple */
+}
+
+.form-check-input {
+    margin-right: 8px;
+}
+
+/* ✅ Textarea Styling */
+textarea {
+    width: 100%;
+    border: 2px solid #4D0D99;
+    border-radius: 5px;
+    padding: 12px;
+    resize: none;
+}
+
+/* ✅ Navigation Buttons (Previous & Next) */
+.nav-buttons {
+    display: flex;
+    justify-content: flex-start; /* Align to bottom-left */
+    gap: 10px;
+    margin-top: 10px;
+}
+
+#prev-btn, #next-btn {
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 6px;
+    border: none;
+    transition: all 0.3s ease-in-out;
+}
+
+#prev-btn {
+    background: #bb9ddd; /* Light Purple */
+    color: #3E0A7D;
+}
+
+#next-btn {
+    background: #4D0D99; /* Base Color */
+    color: white;
+    margin-right: 640px;
+}
+
+#prev-btn:hover {
+    background: #bd8fea; /* Slightly darker */
+}
+
+#next-btn:hover {
+    background: #3E0A7D; /* Darker Purple */
+}
+
+
+#submit-btn {
+    background: #86C4A5; /* Light Professional Green */
+    color: white;
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 6px;
+    border: none;
+    transition: background 0.3s ease-in-out;
+    margin-top: 0px;
+    margin-bottom: 500px;
+    margin-left: 650px;
+}
+
+#submit-btn:hover {
+    background: #72A98F; /* Darker Green */
+}
+
+

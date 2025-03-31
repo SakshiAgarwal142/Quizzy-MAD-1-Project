@@ -1,0 +1,402 @@
+{% extends 'macros/base.html' %}
+
+{% block style %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/users.css') }}">
+{% endblock %}
+
+{% block content %}
+{% with messages = get_flashed_messages(with_categories=True) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+<form method="get" action="{{ url_for('users_data') }}">
+    <div class="search-filter-bar">
+        <div class="filter-dropdown">
+            <select name="filter" aria-label="Filter by users">
+                <option value="username" {% if filter == 'username' %}selected{% endif %}>Username</option>
+                <option value="email" {% if filter == 'email' %}selected{% endif %}>Email</option>
+                <option value="full_name" {% if filter == 'full_name' %}selected{% endif %}>Full Name</option>
+                <option value="qualification" {% if filter == 'qualification' %}selected{% endif %}>Qualification</option>
+            </select>
+        </div>
+        <div class="search-box">
+            <input type="text" name="search_query" placeholder="Search here..." aria-label="Search" value="{{ search_query }}">
+            <button type="submit">Search</button>
+        </div>
+        <label for="menuToggle" class="menu-icon" aria-label="Toggle Sidebar"><b>☰</b></label>
+
+    </div>
+</form>
+
+<div class="user-card">
+    <div class="user-header">
+        <h2>User Management</h2>
+    </div>
+    
+    <div class="user-body">
+        <table class="user-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.id }}</td>
+                    <td>{{ user.full_name }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.role }}</td>
+                   
+                    <td>
+                        <button class="btn view" data-bs-toggle="modal" data-bs-target="#viewUserModal{{ user.id }}">View</button>
+                    
+                        <form action="{{ url_for('delete_user', id=user.id) }}" method="POST" style="display:inline;">
+                            {{ form.hidden_tag() }}
+                            <button type="submit" class="btn delete">Delete</button>
+                        </form>
+              
+                    </td>
+                    {% endfor %} 
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+
+
+{% for user in users %}
+<!-- View & Edit User Modal -->
+<div class="modal fade" id="viewUserModal{{ user.id }}" tabindex="-1" aria-labelledby="viewUserModalLabel{{ user.id }}" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content stylish-card">
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h5 class="modal-title">View User</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="modal-body">
+                <!-- ✅ Fix: Added "novalidate" to prevent browser issues -->
+                <form action="{{ url_for('edit_user', id=user.id) }}" method="POST" novalidate>
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                    <div class="mb-3">
+                        <label class="form-label">Username:</label>
+                        <input type="text" name="username" class="form-control" value="{{ user.username }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Email:</label>
+                        <input type="email" name="email" class="form-control" value="{{ user.email }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Full Name:</label>
+                        <input type="text" name="full_name" class="form-control" value="{{ user.full_name }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Qualification:</label>
+                        <input type="text" name="qualification" class="form-control" value="{{ user.qualification or '' }}">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Date of Birth:</label>
+                        <input type="date" name="dob" class="form-control" value="{{ user.dob or '' }}">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Role:</label>
+                        <select name="role" class="form-control">
+                            <option value="user" {% if user.role == 'user' %}selected{% endif %}>User</option>
+                            <option value="admin" {% if user.role == 'admin' %}selected{% endif %}>Admin</option>
+                        </select>
+                    </div>
+
+                    <!-- ✅ Fix: Added a submit button inside the form -->
+                    <div class="text-end">
+                        <button type="submit" class="btn btn-success">Save Changes</button>
+                    </div>
+                </form>
+
+                <!-- ✅ Block/Unblock Button (Separate to Avoid Conflict) -->
+                <form action="{{ url_for('toggle_block', id=user.id) }}" method="POST">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    {% if user.role == "blocked" %}
+                        <button type="submit" class="btn btn-warning">Unblock</button>
+                    {% else %}
+                        <button type="submit" class="btn btn-danger">Block</button>
+                    {% endif %}
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // ✅ Allow page scrolling when modal is open
+        document.querySelectorAll('.modal').forEach(function(modal) {
+            modal.addEventListener('shown.bs.modal', function() {
+                document.body.classList.remove('modal-open'); // Remove Bootstrap's restriction
+                document.body.style.overflow = "auto"; // Ensure scrolling is enabled
+            });
+
+            modal.addEventListener('hidden.bs.modal', function() {
+                document.body.style.overflow = ""; // Reset overflow when modal closes
+            });
+        });
+
+        // ✅ Hide all modals on page reload (Prevents unwanted open state)
+        document.querySelectorAll('.modal').forEach(function(modal) {
+            modal.classList.remove('show');  // Remove Bootstrap's "show" class
+            modal.style.display = 'none';    // Hide modal completely
+        });
+
+        // ✅ Remove any existing modal backdrop (prevents dark overlay after reload)
+        let backdrops = document.querySelectorAll('.modal-backdrop');
+        backdrops.forEach(backdrop => backdrop.remove());
+        function fixFooter() {
+            let footer = document.querySelector("footer");
+            let content = document.querySelector(".content-wrapper"); // Adjust based on your layout
+            let windowHeight = window.innerHeight;
+            let contentHeight = document.body.scrollHeight;
+        
+            if (contentHeight < windowHeight) {
+                footer.style.position = "fixed";
+                footer.style.bottom = "0";
+                footer.style.width = "100%";
+            } else {
+                footer.style.position = "relative";
+            }
+        }
+        
+        // Run the function when the page loads and when resizing
+        document.addEventListener("DOMContentLoaded", fixFooter);
+        window.addEventListener("resize", fixFooter);
+        
+    });
+      // Close modal when clicking outside
+      document.querySelectorAll(".modal").forEach((modal) => {
+        modal.addEventListener("click", function (event) {
+            if (event.target === modal) {
+                let modalInstance = bootstrap.Modal.getInstance(modal);
+                modalInstance.hide();
+            }
+        });
+    });
+
+    // Add close button functionality
+    document.querySelectorAll(".btn-close").forEach((closeBtn) => {
+        closeBtn.addEventListener("click", function () {
+            let modal = this.closest(".modal");
+            let modalInstance = bootstrap.Modal.getInstance(modal);
+            modalInstance.hide();
+        });
+    });
+</script>
+{% endblock %}
+{% endblock %} 

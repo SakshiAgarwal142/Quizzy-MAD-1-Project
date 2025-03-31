@@ -1,0 +1,192 @@
+{% extends 'macros/base.html' %}
+
+{% block style %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/my_quizzes.css') }}">
+{% endblock %}
+
+{% block content %}
+
+    {% with messages = get_flashed_messages(with_categories=True) %}
+        {% if messages %}
+            <div class="flash-container">
+                {% for category, message in messages[-1:] %}
+                    <div class="alert alert-{{ category }} flash-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+    
+    <form method="get" action="{{ url_for('attempted_quizzes') }}">
+        <div class="search-filter-bar">
+            <div class="filter-dropdown">
+                <select name="filter" aria-label="Filter by attempted quizzes">
+                    <option value="chapter" {% if filter == 'chapter' %}selected{% endif %}>Chapter Name</option>
+                </select>
+            </div>
+            <div class="search-box">
+                <input type="text" name="search_query" placeholder="Search here..." aria-label="Search" value="{{ search_query }}">
+                <button type="submit">Search</button>
+            </div>
+            <label for="menuToggle" class="menu-icon" aria-label="Toggle Sidebar"><b>☰</b></label>
+        </div>
+    </form>
+    
+    <h2>Quiz Scores</h2>
+
+    {% if quizzes %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Quiz ID</th>
+                    <th>Chapter</th>
+                    <th>No. of Questions</th>
+                    <th>Date</th>
+                    <th>Score</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for quiz in quizzes %}
+                <tr>
+                    <td>{{ quiz.id }}</td>
+                    <td>{{ quiz.chapter.name if quiz.chapter else 'N/A' }}</td>
+                    <td>{{ quiz.num_questions }}</td>
+                    <td>{{ quiz.formatted_date }}</td>
+                    <td>
+                        {% set score_entry = scores.get(quiz.id) %}
+                        {{ score_entry.total_score if score_entry else '0' }}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No quizzes attempted yet.</p>
+    {% endif %}
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+    {% block scripts %}
+    <!-- Bootstrap Bundle (includes Popper.js) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // ✅ Allow page scrolling when modal is open
+            document.querySelectorAll('.modal').forEach(function(modal) {
+                modal.addEventListener('shown.bs.modal', function() {
+                    document.body.classList.remove('modal-open'); // Remove Bootstrap's restriction
+                    document.body.style.overflow = "auto"; // Ensure scrolling is enabled
+                });
+
+                modal.addEventListener('hidden.bs.modal', function() {
+                    document.body.style.overflow = ""; // Reset overflow when modal closes
+                });
+            });
+
+            // ✅ Hide all modals on page reload (Prevents unwanted open state)
+            document.querySelectorAll('.modal').forEach(function(modal) {
+                modal.classList.remove('show');  // Remove Bootstrap's "show" class
+                modal.style.display = 'none';    // Hide modal completely
+            });
+
+            // ✅ Remove any existing modal backdrop (prevents dark overlay after reload)
+            let backdrops = document.querySelectorAll('.modal-backdrop');
+            backdrops.forEach(backdrop => backdrop.remove());
+
+            function fixFooter() {
+                let footer = document.querySelector("footer");
+                let content = document.querySelector(".content-wrapper"); // Adjust based on your layout
+                let windowHeight = window.innerHeight;
+                let contentHeight = document.body.scrollHeight;
+            
+                if (contentHeight < windowHeight) {
+                    footer.style.position = "fixed";
+                    footer.style.bottom = "0";
+                    footer.style.width = "100%";
+                } else {
+                    footer.style.position = "relative";
+                }
+            }
+
+            document.addEventListener("DOMContentLoaded", fixFooter);
+            window.addEventListener("resize", fixFooter);
+        });
+
+        document.querySelectorAll(".modal").forEach((modal) => {
+            modal.addEventListener("click", function (event) {
+                if (event.target === modal) {
+                    let modalInstance = bootstrap.Modal.getInstance(modal);
+                    modalInstance.hide();
+                }
+            });
+        });
+
+        document.querySelectorAll(".btn-close").forEach((closeBtn) => {
+            closeBtn.addEventListener("click", function () {
+                let modal = this.closest(".modal");
+                let modalInstance = bootstrap.Modal.getInstance(modal);
+                modalInstance.hide();
+            });
+        });
+    </script>
+    {% endblock %}
+{% endblock %}

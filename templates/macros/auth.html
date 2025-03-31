@@ -1,0 +1,104 @@
+{% extends 'macros/base.html' %}
+
+{% block style %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+
+{% endblock %}
+
+
+
+{% block header %}{% endblock %}
+{% block sidebar %}{% endblock %}
+{% block search %}{% endblock %}
+
+
+{% block content %}
+    <div class="header"> 
+        <a href="/">
+            <img src="{{ url_for('static', filename='images/qui.jpg') }}" alt="Logo" class="logo">
+            <span class="site-title">Quizzy</span>
+        </a>
+    </div> 
+
+    <div class="left-container">
+        <img src="{{ url_for('static', filename='images/Quizzy_Greeting.gif') }}" alt="Creative Illustration">
+    </div>
+    
+   
+    {% with messages = get_flashed_messages(with_categories=True) %}
+        {% if messages %}
+            <div class="flash-container">
+                {% for category, message in messages[-1:] %}  
+                    <div class="alert alert-{{ category }} flash-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+ 
+<div class="container">
+    <h2>{{ 'Login to Quiz Master' if form_type == 'login' else 'Register to Quiz Master' }}</h2>
+   
+    <form id="{{ form_type }}-form" action="{{ url_for(form_type) }}" method="POST">
+        {{ form.hidden_tag() }}
+
+        
+        <!-- Email -->
+        <label for="email" class="form-label"></label>
+        <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email" value="{{ email|default('') }}" required>
+        {% if errors.get('email') %}
+            <p class="error-popup">{{ errors['email'] }}</p>
+        {% endif %}
+
+        {% if form_type == 'register' %}
+            <!-- Username -->
+            <label for="username" class="form-label"></label>
+            <input type="text" class="form-control" id="username" name="username" placeholder="Choose a username" value="{{ username|default('') }}" required>
+            {% if errors.get('username') %}
+                <p class="error-popup">{{ errors['username'] }}</p>
+            {% endif %}
+
+            <!-- Full Name -->
+            <label for="full_name" class="form-label"></label>
+            <input type="text" class="form-control" id="full_name" name="full_name" placeholder="Enter your full name" value="{{ full_name|default('') }}" required>
+
+            <!-- Date of Birth -->
+            <label for="dob" class="form-label"></label>
+            <input type="date" class="form-control" id="dob" name="dob" value="{{ dob|default('') }}" required>
+
+            <!-- Qualification -->
+            <label for="qualification" class="form-label"></label>
+            <select id="qualification" class="form-control" name="qualification" required>
+                <option value="">Select your qualification</option>
+                {% for option in ["Primary-school", "High-school", "Bachelor's degree", "Master's degree", "PhD (Doctorate)", "Other"] %}
+                    <option value="{{ option }}" {% if qualification == option %}selected{% endif %}>
+                        {{ option.replace("-", " ").title() }}
+                    </option>
+                {% endfor %}
+            </select>
+
+        
+
+        {% endif %}
+
+        <!-- Password -->
+        <label for="password" class="form-label"></label>
+        <input type="password" class="form-control" id="password" name="password" placeholder="Enter your password" required autocomplete="current-password">
+        {% if errors.get('password') %}
+            <p class="error-popup">{{ errors['password'] }}</p>
+        {% endif %}
+
+        <input type="submit" class="btn btn-primary mt-2" value="{{ 'Login' if form_type == 'login' else 'Register' }}">
+    </form>
+
+    <div class="toggle-link">
+        <p>
+            {{ "Don't have an account?" if form_type == 'login' else "Already have an account?" }}
+            <a href="{{ url_for('register' if form_type == 'login' else 'login') }}">
+                {{ 'Register' if form_type == 'login' else 'Login' }}
+            </a>
+        </p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,277 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Body Background - Elegant Gradient */
+body {
+    display: flex;
+    height: 100vh;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    background: linear-gradient(to bottom right, #FAF3E0, #F9E5C0, #FCEEB5);
+    background-attachment: fixed;
+}
+
+body::-webkit-scrollbar {
+    display: none; 
+}
+
+/* Header Styling */
+.header {
+    background-color: #4d0d99;
+    color: #fff;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    height: 65px;
+    justify-content: space-between;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Logo Styling */
+.header a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid white;
+    transition: transform 0.3s;
+    margin-right: 6px;
+}
+
+.logo:hover {
+    transform: rotate(360deg);
+}
+
+.site-title {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: white;
+}
+
+/* Left-side Illustration */
+.left-container {
+    position: absolute;
+    left: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    max-width: 40%;
+}
+
+.left-container img {
+    width: 100%;
+    max-width: 350px;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+}
+
+/* Glassmorphic Form Container */
+
+.container {
+    width: 380px;
+    padding: 30px;
+    background: linear-gradient(to right, rgba(227, 213, 245, 0.75), rgba(168, 123, 203, 0.75));
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(20px);
+    position: absolute;
+    right: center;
+    top: center;
+    transform: translateY(-50%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    box-shadow: inset 2px 2px 5px rgba(255, 255, 255, 0.3), 0 10px 25px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    transition: transform 0.3s ease-in-out;
+    /* position: fixed; */
+}
+
+
+.container:hover {
+    transform: scale(1.02);
+}
+
+.container h2 {
+    font-size: 24px;
+    color: #4d0d99;
+    margin-bottom: 9px;
+    font-weight: bold;
+    text-shadow: 1px 1px 10px rgba(255, 255, 255, 0.4);
+}
+
+/* Form Fields */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Input & Select Fields */
+input, select {
+    padding: 10px;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    font-size: 15px;
+    background:#3E0A7D;
+    color: white;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+input:-webkit-autofill {
+    background-color: #3E0A7D !important;  /* Violet Background */
+    color: white !important;  /* White Text */
+    -webkit-text-fill-color: white !important;
+    -webkit-box-shadow: 0 0 0px 1000px #3E0A7D inset !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+/* Target the calendar icon inside input[type="date"] */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+}
+
+
+input::placeholder {
+    color: #D1B3FF;
+}
+
+
+input:focus, select:focus {
+    border: 1px solid orange;
+    background: #32086A	;
+}
+
+/* Stylish Submit Button */
+/* Stylish Submit Button */
+input[type="submit"] {
+    background: linear-gradient(to right, #EED9C4, #7F6100);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease-in-out;
+}
+
+input[type="submit"]:hover {
+    background: linear-gradient(to right, #7F6100, #EED9C4);
+    transform: scale(1.0);
+    box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+
+
+.flash-container {
+    position: fixed;
+    top: 66px;
+    right: 15px;
+    z-index: 9999;
+    width: auto;
+    max-width: 300px;
+}
+
+.flash-message {
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+    animation: fadeOut 3s ease-in-out forwards;
+}
+
+.alert-success {
+    background-color: #28a745;
+    color: white;
+}
+
+.alert-danger {
+    background-color: #dc3545;
+    color: white;
+}
+
+@keyframes fadeOut {
+    0% { opacity: 1; }
+    75% { opacity: 1; }
+    100% { opacity: 0; display: None; }
+
+}
+
+.flash-message.success { background-color: rgba(76, 175, 80, 0.8); color: white; }
+.flash-message.error { background-color: rgba(255, 0, 0, 0.7); color: white; }
+
+/* Error & Success Messages */
+.error-popup {
+    background-color: rgba(255, 0, 0, 0.7);
+    color: rgb(255, 255, 255);
+    padding: 4px;
+    border-radius: 9px;
+    font-size: 13px;
+   
+}
+
+/* Toggle Links */
+.toggle-link {
+    margin-top: 15px;
+}
+
+.toggle-link a {
+    color: #250556 ;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.toggle-link a:hover {
+    text-decoration: underline;
+}
+
+/* Fade-in Animation */
+.container {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.6s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+/* Base Color (Deep Purple)	#4D0D99	
+Lightest Tint	#E3D5F5	
+Lighter Purple	#C2A3E0	
+Lavender Shade	#A87BCB	
+Muted Violet	#8C54B6	
+Darker Purple	#3E0A7D	
+Deep Indigo	#32086A	
+Darkest Shade (Near Black Purple)	#250556 */
+
+/* Classic Cream - #FFFDD0
+Light Ivory - #FAF3E0
+Beige Cream - #F5F5DC
+
+
+
+Vanilla Cream - #F3E5AB
+Pale Cream - #FFF4E0
+Champagne Cream - #F7E7CE
+Almond Cream - #EED9C4
+Eggshell Cream - #F0EAD6
+Soft Cream - #FFF8E7
+Warm Cream - #FCEEB5 */

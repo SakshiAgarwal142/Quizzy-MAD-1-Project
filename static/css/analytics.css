@@ -1,0 +1,231 @@
+/* 🎨 Color Palette */
+:root {
+    --deep-purple: #4D0D99;
+    --lightest-tint: #E3D5F5;
+    --lighter-purple: #C2A3E0;
+    --lavender-shade: #A87BCB;
+    --muted-violet: #8C54B6;
+    --darker-purple: #3E0A7D;
+    --deep-indigo: #32086A;
+    --darkest-purple: #250556;
+    --white: #ffffff;
+    --light-text: #F0EBF8;
+    --dark-text: #1C0B40;
+    --highlight-text: #2E093B; /* Stronger dark for visibility */
+    --border-light: rgba(255, 255, 255, 0.4);
+}
+
+/* 🌍 General Styles */
+body {
+    background-color: var(--lightest-tint);
+    font-family: 'Poppins', sans-serif;
+    /* color: var(--darkest-purple);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    flex-direction: column;
+    text-align: center; */
+}
+
+/* 🔥 Flash Messages */
+.flash-container {
+    position: fixed;
+    top: 15px;
+    right: 20px;
+    z-index: 1050;
+}
+.flash-message {
+    padding: 12px 20px;
+    border-radius: 8px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    font-weight: 500;
+}
+
+/* 📌 Centered Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 🏷️ Section Heading */
+h2 {
+    font-weight: 700;
+    color: var(--deep-indigo);
+    text-transform: uppercase;
+    margin-bottom: 30px;
+}
+
+/* 📊 Dashboard Cards */
+.row {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.card {
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--muted-violet);
+    color: var(--white);
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    flex: 1 1 calc(25% - 25px);
+    min-width: 250px;
+    max-width: 300px;
+    margin-bottom: 20px;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+.card-header {
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    padding: 14px;
+    background: var(--deep-purple);
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.card-body {
+    text-align: center;
+    padding: 22px;
+}
+
+.card-title {
+    font-size: 28px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* 📜 Custom Leaderboard (Without Bullet Points) */
+.leaderboard {
+    background: var(--deep-purple);
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.2);
+    margin-top: 20px;
+}
+
+.leaderboard-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 18px;
+    border-radius: 6px;
+    background: var(--lighter-purple);
+    color: var(--darkest-purple);
+    margin-bottom: 10px;
+    font-size: 16px;
+    transition: background 0.3s ease-in-out;
+    border-bottom: 1px solid var(--lavender-shade);
+}
+
+.leaderboard-item:hover {
+    background: var(--lavender-shade);
+}
+
+/* 🎖 Leaderboard Badge */
+.badge {
+    background: var(--deep-indigo);
+    color: var(--white);
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* 📝 List Group Styling */
+.list-group {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border-light);
+}
+
+.list-group-item {
+    font-size: 16px;
+    font-weight: 500;
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--lavender-shade);
+    color: var(--dark-text);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+}
+
+/* Vertical Line Separator */
+.list-group-item::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 10%;
+    bottom: 10%;
+    width: 2px;
+    background: var(--lavender-shade);
+}
+
+.list-group-item:last-child {
+    border-bottom: none;
+}
+
+.list-group-item:last-child::after {
+    display: none;
+}
+
+/* 📊 Chart Styling */
+canvas {
+    max-height: 250px !important;
+    background: var(--white);
+    border-radius: 10px;
+    padding: 10px;
+    border: 2px solid var(--border-light);
+    color:  var(--black);
+}
+
+/* Stronger Text on Charts */
+.chart-label {
+    color: var(--highlight-text) !important;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* ✅ Pass/Fail Text - More Visible */
+.pass-text {
+    color: #008000 !important;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.fail-text {
+    color: #D7263D !important;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* 📱 Responsive Design */
+@media (max-width: 1024px) {
+    .card {
+        flex: 1 1 calc(33.333% - 25px);
+    }
+}
+@media (max-width: 768px) {
+    .card {
+        flex: 1 1 calc(50% - 25px);
+    }
+}
+@media (max-width: 576px) {
+    .card {
+        flex: 1 1 100%;
+    }
+}

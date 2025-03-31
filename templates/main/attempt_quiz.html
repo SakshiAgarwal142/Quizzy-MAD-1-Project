@@ -1,0 +1,225 @@
+{% extends "macros/base.html" %}
+
+{% block style %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/attempt_quiz.css') }}">
+{% endblock %}
+
+{% block content %}
+    {% with messages = get_flashed_messages(with_categories=True) %}
+        {% if messages %}
+            <div class="flash-container">
+                {% for category, message in messages[-1:] %}
+                    <div class="alert alert-{{ category }} flash-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+<h2> Let’s Put Your Knowledge to the Test!</h2>
+<div class="container mt-4">
+<!-- Quiz Header -->
+<div class="d-flex justify-content-between align-items-center mb-3 p-3 bg-light rounded">
+
+    
+    <h4 class="text-primary">📖Chapter: {{ quiz.chapter.name}}</h4>
+
+    <div>
+        <span class="badge bg-secondary">🏆Total Marks: {{ quiz.total_marks }}</span>
+        <span class="badge bg-danger">📅Deadline: {{ quiz.date_of_quiz.strftime('%Y-%m-%d') }}</span>
+        <span class="badge bg-success" id="timer">⏳Time Left: <span id="time_left">{{ quiz.time_duration }}</span> mins</span>
+    </div>
+</div>
+
+<!-- Question Card -->
+<form method="POST" action="{{ url_for('submit_quiz', quiz_id=quiz.id) }}" id="quiz-form">
+    {{ form.hidden_tag() }}
+
+    
+    <input type="hidden" name="quiz_id" value="{{ quiz.id }}">
+    {% for question in quiz.questions %}
+    <div class="card mb-3 question-card" id="question-{{ loop.index }}" {% if loop.index != 1 %}style="display: none;"{% endif %}>
+        <div class="card-body">
+            <h5 class="card-title">Question {{ loop.index }}: {{ question.question_statement }}</h5>
+
+            {% if question.option1 and question.option2 %}
+            <!-- Multiple-Choice Questions -->
+            {% for i in range(1, 5) %}
+                {% set option = question["option" ~ i] %}
+                {% if option %}
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="question_{{ question.id }}" value="{{ 'A' if i == 1 else 'B' if i == 2 else 'C' if i == 3 else 'D' }}">
+                        <label class="form-check-label">{{ option }}</label>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        {% else %}
+                <!-- Written Answer -->
+                <textarea name="question_{{ question.id }}" class="form-control" rows="3" placeholder="Write your answer..."></textarea>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+
+    <!-- Navigation Buttons -->
+    <div class="d-flex justify-content-between mt-3">
+        <button type="button" class="btn btn-secondary" id="prev-btn">Previous</button>
+        <button type="button" class="btn btn-primary" id="next-btn">Next</button>
+        <button type="submit" class="btn btn-success" id="submit-btn" >Submit Quiz</button>
+    </div>
+</form>
+
+
+
+
+        
+{% block scripts %}
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // ✅ Fix Modals
+        document.querySelectorAll('.modal').forEach(function (modal) {
+            modal.addEventListener('shown.bs.modal', function () {
+                document.body.style.overflow = "auto";
+            });
+    
+            modal.addEventListener('hidden.bs.modal', function () {
+                document.body.style.overflow = "";
+            });
+    
+            modal.classList.remove('show');
+            modal.style.display = 'none';
+        });
+    
+        // ✅ Fix Footer Position
+        function fixFooter() {
+            let footer = document.querySelector("footer");
+            let contentHeight = document.body.scrollHeight;
+            let windowHeight = window.innerHeight;
+    
+            footer.style.position = contentHeight < windowHeight ? "fixed" : "relative";
+            if (footer.style.position === "fixed") {
+                footer.style.bottom = "0";
+                footer.style.width = "100%";
+            }
+        }
+        fixFooter();
+        window.addEventListener("resize", fixFooter);
+    
+        // ✅ Close Modals on Click Outside
+        document.querySelectorAll(".modal").forEach((modal) => {
+            modal.addEventListener("click", function (event) {
+                if (event.target === modal) {
+                    let modalInstance = bootstrap.Modal.getInstance(modal);
+                    modalInstance.hide();
+                }
+            });
+        });
+    
+        // ✅ Close Modal on Button Click
+        document.querySelectorAll(".btn-close").forEach((closeBtn) => {
+            closeBtn.addEventListener("click", function () {
+                let modal = this.closest(".modal");
+                let modalInstance = bootstrap.Modal.getInstance(modal);
+                modalInstance.hide();
+            });
+        });
+    
+        // ✅ Timer (Without Alert)
+        let timeLeft = parseInt("{{ quiz.time_duration }}") * 60;
+        let timerElement = document.getElementById("time_left");
+    
+        function updateTimer() {
+            let minutes = Math.floor(timeLeft / 60);
+            let seconds = timeLeft % 60;
+            timerElement.innerText = `${minutes}m ${(seconds < 10 ? "0" : "")}${seconds}s`;
+    
+            if (timeLeft > 0) {
+                timeLeft--;
+            } else {
+                clearInterval(timer);
+                document.getElementById("quiz-form").submit();
+            }
+        }
+    
+        let timer = setInterval(updateTimer, 1000);
+        updateTimer();
+    
+        // ✅ Question Navigation (Next/Previous)
+        let currentQuestion = 1;
+        let totalQuestions = document.querySelectorAll('.question-card').length;
+    
+        function showQuestion(index) {
+            document.querySelectorAll('.question-card').forEach((q, i) => {
+                q.style.display = (i + 1 === index) ? "block" : "none";
+            });
+        }
+    
+        document.getElementById("next-btn").addEventListener("click", function () {
+            if (currentQuestion < totalQuestions) {
+                currentQuestion++;
+                showQuestion(currentQuestion);
+            }
+        });
+    
+        document.getElementById("prev-btn").addEventListener("click", function () {
+            if (currentQuestion > 1) {
+                currentQuestion--;
+                showQuestion(currentQuestion);
+            }
+        });
+    
+        showQuestion(currentQuestion);
+    });
+
+    // ✅ Enable Submit Button Only When All Questions Are Answered
+    document.addEventListener("DOMContentLoaded", function() {
+        let form = document.getElementById("quiz-form");
+        let submitBtn = document.getElementById("submit-btn");
+
+        function checkAllAnswered() {
+            let allAnswered = true;
+
+            form.querySelectorAll(".question-card").forEach(card => {
+                let inputs = card.querySelectorAll('input[type="radio"], textarea');
+                let answered = Array.from(inputs).some(input => 
+                    (input.type === "radio" && input.checked) || 
+                    (input.type === "textarea" && input.value.trim() !== "")
+                );
+
+                if (!answered) {
+                    allAnswered = false;
+                }
+            });
+
+            submitBtn.disabled = !allAnswered;
+        }
+
+        // ✅ Listen for both `change` (radio) and `input` (textarea)
+        form.addEventListener("change", checkAllAnswered);
+        form.addEventListener("input", checkAllAnswered);
+
+        // ✅ Run check once when the page loads
+        checkAllAnswered();
+    });
+</script>
+
+{% endblock %}
+{% endblock %} 
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    

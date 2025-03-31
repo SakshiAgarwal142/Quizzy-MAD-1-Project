@@ -1,0 +1,14 @@
+
+
+<header class="header"> 
+    <a href="/">
+        <img src="{{ url_for('static', filename='images/qui.jpg') }}" alt="Logo" class="logo">
+        <span class="site-title">Quizzy</span>
+    </a>
+    <h2>{{ generate_page_title(current_page) }}</h2>
+
+    <form action="{{ url_for('logout') }}" method="POST">
+        {{ form.hidden_tag() }}
+        <button type="submit" class="logout">Logout</button>
+    </form>
+</header>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Quizzy </title>
+    {% block base %}
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css')}}">
+    {% endblock %}
+    {% block style %}
+        <style>
+        footer {
+            margin-top: auto;
+            text-align: center;
+            padding: 10px;
+            background: #4d0d99;
+            color: #fff;
+        }
+        
+        footer p {
+            font-size: 0.9rem;
+        }
+        
+        footer span {
+            color: red;
+        }
+        </style>
+    {% endblock %}
+</head>
+<body>
+    
+    <header>
+        {% block header %}
+        {% include 'partials/header.html' %}
+        {% endblock %}   
+    </header>
+    
+    {% block search %}
+    {% include 'partials/search.html' %}
+    {% endblock %}
+
+    {% block sidebar %}
+    {% include 'partials/sidebar.html' %}
+    {% endblock %}  
+
+    {% block content %}
+    {% endblock %}
+   
+
+    <footer>
+    {% block footer %}
+        {% include 'partials/footer.html' %}
+    {% endblock %}
+    </footer>
+
+
+</body>
+
+</html>

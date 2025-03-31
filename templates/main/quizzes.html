@@ -1,0 +1,528 @@
+{% extends 'macros/base.html' %}
+
+{% block style %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/quizzes.css') }}">
+{% endblock %}
+
+{% block content %}
+
+    {% with messages = get_flashed_messages(with_categories=True) %}
+        {% if messages %}
+            <div class="flash-container">
+                {% for category, message in messages[-1:] %}
+                    <div class="alert alert-{{ category }} flash-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+    <form method="get" action="{{ url_for('quizzes') }}">
+        <div class="search-filter-bar">
+            {% if current_user.is_admin %}
+            <div class="filter-dropdown">
+                <select name="filter" aria-label="Filter by quizzes">
+                    <option value="difficulty" {% if filter == 'difficulty' %}selected{% endif %}>Difficulty Level</option>
+                    <option value="chapter" {% if filter == 'chapter' %}selected{% endif %}>Chapter</option>
+                    <option value="subject" {% if filter == 'subject' %}selected{% endif %}>Subject</option>
+                </select>
+            </div>
+            {% else %}
+            <div class="filter-dropdown">
+                <select name="filter" aria-label="Filter by quizzes">
+                    <option value="chapter" {% if filter == 'chapter' %}selected{% endif %}>Chapter</option>
+                    <option value="num_questions" {% if filter == 'num_questions' %}selected{% endif %}>No. of Questions</option>
+                </select>
+            </div>
+            {% endif %}
+            <div class="search-box">
+                <input type="text" name="search_query" placeholder="Search here..." aria-label="Search" value="{{ search_query }}">
+                <button type="submit">Search</button>
+            </div>
+            <label for="menuToggle" class="menu-icon" aria-label="Toggle Sidebar"><b>☰</b></label>
+        </div>
+    </form>
+    
+
+    {% if current_user.role == 'admin' %}
+    <!-- Central Image Section -->
+    <div class="central-section">
+        
+        <img src="{{ url_for('static', filename='images/Question.jpg') }}" alt="Quiz Central Image" class="central-image">
+    </div>
+        
+    
+
+    <!-- Big Card Section -->
+    <div class="big-card">
+        <!-- Quiz Management Header -->
+        <div class="subject-header">
+            <h2>Quiz Management</h2>
+        </div>
+
+        <div class="cards-container">
+            {% for chapter in chapters %}
+            <div class="card">
+                <div class="card-content">
+                    <h3>{{ chapter.name }}</h3>
+                    <p>Subject: {{ chapter.subject.name }}</p>
+        
+                    <!-- Add Quiz Button -->
+                    <div class="chapter-header">
+                        <button class="button add-quiz-btn" data-bs-toggle="modal" data-bs-target="#addQuizModal{{ chapter.id }}">+ Quiz</button>
+                    </div>
+                </div>
+        
+                <!-- Quiz Table -->
+                <table class="quiz-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Date</th>
+                            <th>Duration (mins)</th>
+                            <th>Marks</th>
+                            <th>Difficulty</th>
+                            <th>No. of Ques.</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for quiz in quizzes_by_chapter.get(chapter.id, []) %}
+                        <tr>
+                            <td>{{ quiz.id }}</td>
+                            <td>{{ quiz.date_of_quiz.strftime('%Y-%m-%d') }}</td>
+                            <td>{{ quiz.time_duration }}</td>
+                            <td>{{ quiz.total_marks }}</td>
+                            <td>{{ quiz.difficulty_level }}</td>
+                            <td>{{ quiz.num_questions }}</td>
+                            
+                            <td>
+                                <button class="btn edit-btn" data-bs-toggle="modal" data-bs-target="#editQuizModal{{ quiz.id }}">Edit</button>
+        
+                                <form action="{{ url_for('delete_quiz', id=quiz.id) }}" method="POST" style="display:inline;">
+                                    {{ form.hidden_tag() }}
+                                    <button type="submit" class="btn delete-btn">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+        
+                        <!-- Edit Quiz Modal (Now inside the same chapter card) -->
+                        <div class="modal fade" id="editQuizModal{{ quiz.id }}" tabindex="-1" aria-hidden="true">
+                            <div class="modal-dialog modal-dialog-centered">
+                                <div class="modal-content stylish-card">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title">Edit Quiz</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <form method="POST" action="{{ url_for('edit_quiz', id=quiz.id) }}">
+                                            {{ form.hidden_tag() }}
+        
+                                            <!-- Chapter Selection Dropdown (Disabled) -->
+                                            <div class="form-group mb-3">
+                                                <label for="chapter_id" class="form-label">Chapter</label>
+                                                <select name="chapter_id_disabled" class="form-select" disabled>
+                                                    {% for chap in chapters %}
+                                                    <option value="{{ chap.id }}" {% if quiz.chapter_id == chap.id %}selected{% endif %}>
+                                                        {{ chap.name }}
+                                                    </option>
+                                                    {% endfor %}
+                                                </select>
+                                                <input type="hidden" name="chapter_id" value="{{ quiz.chapter_id }}">
+                                            </div>
+        
+                                            <!-- Date of Quiz -->
+                                            <div class="form-group mb-3">
+                                                <label for="date_of_quiz_{{ quiz.id }}" class="form-label">Date of Quiz</label>
+                                                <input type="date" class="form-control" id="date_of_quiz_{{ quiz.id }}" name="date_of_quiz" value="{{ quiz.date_of_quiz.strftime('%Y-%m-%d') }}" required>
+                                            </div>
+        
+                                            <!-- Time Duration -->
+                                            <div class="form-group mb-3">
+                                                <label for="time_duration_{{ quiz.id }}" class="form-label">Time Duration (mins)</label>
+                                                <input type="number" class="form-control" id="time_duration_{{ quiz.id }}" name="time_duration" value="{{ quiz.time_duration }}" required>
+                                            </div>
+        
+                                            <!-- Total Marks -->
+                                            <div class="form-group mb-3">
+                                                <label for="total_marks_{{ quiz.id }}" class="form-label">Total Marks</label>
+                                                <input type="number" class="form-control" id="total_marks_{{ quiz.id }}" name="total_marks" value="{{ quiz.total_marks }}" required>
+                                            </div>
+        
+                                            <!-- Difficulty Level -->
+                                            <div class="form-group mb-3">
+                                                <label for="difficulty_{{ quiz.id }}" class="form-label">Difficulty</label>
+                                                <select name="difficulty_level" id="difficulty_{{ quiz.id }}" class="form-select">
+                                                    <option value="Easy" {% if quiz.difficulty_level == 'Easy' %}selected{% endif %}>Easy</option>
+                                                    <option value="Medium" {% if quiz.difficulty_level == 'Medium' %}selected{% endif %}>Medium</option>
+                                                    <option value="Hard" {% if quiz.difficulty_level == 'Hard' %}selected{% endif %}>Hard</option>
+                                                </select>
+                                            </div>
+        
+                                            <!-- Save Button -->
+                                            <div class="button-group">
+                                                <button type="submit" class="btn save-btn">Save Changes</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> <!-- End of Edit Quiz Modal -->
+                        {% endfor %}
+                    </tbody>
+                </table>
+        
+                <!-- Add Quiz Modal (Now inside the card) -->
+                <div class="modal fade" id="addQuizModal{{ chapter.id }}" tabindex="-1" aria-labelledby="addQuizModalLabel" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content stylish-card">
+                            <div class="modal-header">
+                                <h5 class="modal-title">New Quiz for {{ chapter.name }}</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <form method="POST" action="{{ url_for('add_quiz', chapter_id=chapter.id) }}">
+                                    {{ form.hidden_tag() }}
+        
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                                        <input type="date" class="form-control" name="date_of_quiz" required>
+                                    </div>
+        
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-clock"></i></span>
+                                        <input type="number" class="form-control" name="time_duration" placeholder="Duration (mins)" required>
+                                    </div>
+        
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-trophy"></i></span>
+                                        <input type="number" class="form-control" name="total_marks" placeholder="Total Marks" required>
+                                    </div>
+        
+                                    <div class="input-group">
+                                        <label class="input-group-text" for="difficulty">Difficulty</label>
+                                        <select name="difficulty_level" class="form-select">
+                                            <option value="Easy">Easy</option>
+                                            <option value="Medium" selected>Medium</option>
+                                            <option value="Hard">Hard</option>
+                                        </select>
+                                    </div>
+        
+                                    <div class="button-group">
+                                        <button type="button" class="btn cancel-btn" data-bs-dismiss="modal">Cancel</button>
+                                        <button type="submit" class="btn save-btn">Save</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div> <!-- End of Add Quiz Modal -->
+            </div> <!-- End of Card -->
+            {% endfor %}
+        </div> <!-- End of Cards Container -->
+    </div>    
+        
+
+
+{% elif current_user.role == 'user' %}
+
+<div class="container">
+    <h2 class="text-center mt-4">📅 Upcoming Quizzes</h2>
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped mt-3">
+            <thead class="table-primary">
+                <tr>
+                    <th>Quiz ID</th>
+                    <th>Chapter</th>
+                    <th>No. of Questions</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for quiz in quizzes %}
+                <tr>
+                    <td>{{ quiz.id }}</td>
+                    <td>{{ quiz.chapter.name if quiz.chapter else "N/A" }}</td>
+                    <td>{{ quiz.num_questions if quiz.num_questions else "0" }}</td>
+                    <td> {{ quiz.formatted_date }}</td>
+                    <td>
+                        <button class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#quizViewModal-{{ quiz.id }}"> View</button>
+                        <button class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#startQuizModal-{{ quiz.id }}"> Start</button>    
+                    </td> 
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="text-center text-muted">No upcoming quizzes available.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% for quiz in quizzes %}
+<div class="modal fade" id="quizViewModal-{{ quiz.id }}" tabindex="-1" aria-labelledby="quizModalLabel-{{ quiz.id }}" aria-hidden="true">
+    <div class="modal-dialog modal-lg">  <!-- Larger modal for better layout -->
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="quizModalLabel-{{ quiz.id }}">Quiz Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <div class="row">
+                    <!-- Left Card: Quiz Details -->
+                    <div class="col-md-6">
+                        <div class="card shadow-sm">
+                            <div class="card-body">
+                                <h5 class="card-title">Quiz Information</h5>
+                                <hr>
+                                <p><strong>Quiz ID:</strong> {{ quiz.id }}</p>
+                                <p><strong>Subject:</strong> {{ quiz.chapter.subject.name if quiz.chapter and quiz.chapter.subject else "N/A" }}</p>
+                                <p><strong>Chapter:</strong> {{ quiz.chapter.name if quiz.chapter else "N/A" }}</p>
+                                <p><strong>Number of Questions:</strong> {{ quiz.num_questions if quiz.num_questions else "0" }}</p>
+                                <p><strong>Total Marks:</strong> {{ quiz.total_marks if quiz.total_marks else "N/A" }}</p>
+                                <p><strong>Scheduled Date:</strong> {{ quiz.formatted_date }}</p>
+                                <p><strong>Difficulty level:</strong> {{ quiz.difficulty_level }}</p>
+                                <p><strong>Duration:</strong> {{ quiz.time_duration }} minutes</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Card: Quiz Instructions -->
+                    <div class="col-md-6">
+                        <div class="card bg-light shadow-sm">
+                            <div class="card-body">
+                                <h5 class="card-title">Important Instructions</h5>
+                                <hr>
+                                <ul>
+                                    <li>Read all questions carefully before answering.</li>
+                                    <li>All questions carry equal marks.</li>
+                                    <li>Once submitted, you cannot change your answers.</li>
+                                    <li>The quiz is time-bound. Complete it before the timer ends.</li>
+                                    <li>Do not refresh or leave the page during the quiz.</li>
+                                    <li>Ensure a stable internet connection while attempting the quiz.</li>
+                                    <li>Use a quiet place to avoid distractions.</li>
+                                    <li>Best of luck!</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#startQuizModal-{{ quiz.id }}">
+                    Start
+                </button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endfor %} 
+        
+{% for quiz in quizzes %}
+<!-- Start Quiz Modal -->
+<div class="modal fade" id="startQuizModal-{{ quiz.id }}" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Start Quiz</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form method="POST" action="{{ url_for('start_quiz', quiz_id=quiz.id) }}">
+                    {{ form.hidden_tag() }}
+
+                    <p>You're about to start the quiz on <strong>{{ quiz.chapter.name if quiz.chapter else "N/A" }}</strong>.</p>
+                    <p>Make sure you're ready before proceeding.</p>
+
+                    {% if form.confirm %}
+                        <div class="form-check">
+                            {{ form.confirm(class="form-check-input") }}
+                            {{ form.confirm.label(class="form-check-label") }}
+                        </div>
+                    {% endif %}
+
+                    <div class="modal-footer d-flex justify-content-between">
+                        <button type="submit" class="btn btn-primary">Start Quiz</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+
+
+
+{% else %}
+        <p>Invalid role detected. please contact support.</p>
+        {% endif %}  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+
+{% block scripts %}
+<!-- Bootstrap Bundle (includes Popper.js) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+        
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // ✅ Allow page scrolling when modal is open
+        document.querySelectorAll('.modal').forEach(function(modal) {
+            modal.addEventListener('shown.bs.modal', function() {
+                document.body.classList.remove('modal-open'); // Remove Bootstrap's restriction
+                document.body.style.overflow = "auto"; // Ensure scrolling is enabled
+            });
+
+            modal.addEventListener('hidden.bs.modal', function() {
+                document.body.style.overflow = ""; // Reset overflow when modal closes
+            });
+        });
+
+        // ✅ Hide all modals on page reload (Prevents unwanted open state)
+        document.querySelectorAll('.modal').forEach(function(modal) {
+            modal.classList.remove('show');  // Remove Bootstrap's "show" class
+            modal.style.display = 'none';    // Hide modal completely
+        });
+
+        // ✅ Remove any existing modal backdrop (prevents dark overlay after reload)
+        let backdrops = document.querySelectorAll('.modal-backdrop');
+        backdrops.forEach(backdrop => backdrop.remove());
+        function fixFooter() {
+            let footer = document.querySelector("footer");
+            let content = document.querySelector(".content-wrapper"); // Adjust based on your layout
+            let windowHeight = window.innerHeight;
+            let contentHeight = document.body.scrollHeight;
+        
+            if (contentHeight < windowHeight) {
+                footer.style.position = "fixed";
+                footer.style.bottom = "0";
+                footer.style.width = "100%";
+            } else {
+                footer.style.position = "relative";
+            }
+        }
+        
+        // Run the function when the page loads and when resizing
+        document.addEventListener("DOMContentLoaded", fixFooter);
+        window.addEventListener("resize", fixFooter);
+        
+    });
+        // Close modal when clicking outside
+        document.querySelectorAll(".modal").forEach((modal) => {
+        modal.addEventListener("click", function (event) {
+            if (event.target === modal) {
+                let modalInstance = bootstrap.Modal.getInstance(modal);
+                modalInstance.hide();
+            }
+        });
+    });
+
+   
+
+    // Add close button functionality
+    document.querySelectorAll(".btn-close").forEach((closeBtn) => {
+        closeBtn.addEventListener("click", function () {
+            let modal = this.closest(".modal");
+            let modalInstance = bootstrap.Modal.getInstance(modal);
+            modalInstance.hide();
+        });
+    });
+</script>
+{% endblock %}
+{% endblock %} 
+
+

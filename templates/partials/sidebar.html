@@ -1,0 +1,49 @@
+<input type="checkbox" id="menuToggle">
+<div class="sidebar">
+    <label for="menuToggle" class="close-btn">✖</label>
+    
+    {% if current_user.role == 'admin' %}
+        {% if current_page != 'dashboard' %}
+            <a href="{{ url_for('dashboard') }}">📖 Dashboard</a>
+        {% endif %}
+
+        {% if current_page != 'users' %}
+            <a href="{{ url_for('users_data') }}">📊 Users Data</a>
+        {% endif %}
+
+        {% if current_page != 'subjects' %}
+            <a href="{{ url_for('subjects') }}">📚 Subjects Data</a>
+        {% endif %}
+
+        {% if current_page != 'quizzes' %}
+            <a href="{{ url_for('quizzes') }}">📝 Quizzes</a>
+        {% endif %}
+
+        {% if current_page != 'questions' %}
+            <a href="{{ url_for('questions') }}">❓ Questions</a>
+        {% endif %}
+
+        {% if current_page != 'analytics' %}
+            <a href="{{ url_for('analytics') }}">📈 Analytics</a>
+        {% endif %}
+
+    {% elif current_user.role == 'user' %}
+        {% if current_page != 'dashboard' %}
+            <a href="{{ url_for('dashboard') }}">🏠 Dashboard</a>
+        {% endif %}
+
+        {% if current_page != 'quizzes' %}
+            <a href="{{ url_for('quizzes') }}">🎲 All Quizzes</a>
+        {% endif %} 
+
+        {% if current_page != 'my quizzes' %}
+        <a href="{{ url_for('attempted_quizzes') }}">🏆 My Quizzes</a>
+        {% endif %} 
+
+
+        {% if current_page != 'analytics' %}
+            <a href="{{ url_for('analytics') }}">📊 My Progress</a>
+        {% endif %}
+
+    {% endif %}
+</div>

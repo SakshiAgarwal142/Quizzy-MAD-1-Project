@@ -1,0 +1,223 @@
+/* Base Styling */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #E3D5F5;
+    color: #32086A;
+    margin: 0;
+    padding: 0;
+}
+
+/* Flash Messages */
+.flash-container {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 1000;
+}
+
+.flash-message {
+    padding: 10px 20px;
+    border-radius: 8px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Central Image Section */
+.central-section {
+    text-align: center;
+    margin-bottom: 20px;
+    position: relative;
+    margin-left: 480px;
+    margin-right: 480px;
+    transition: transform 0.3s ease-in-out; /* Smooth transition */
+}
+
+.central-image {
+    width: 90%;
+    max-height: 200px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Big Card Section */
+.big-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+    max-width: 90%;
+    margin: auto;
+}
+
+/* Subject Header */
+.subject-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #A87BCB;
+    padding-bottom: 10px;
+}
+
+.subject-header h2 {
+    font-size: 24px;
+    color: #4D0D99;
+}
+
+.add-btn {
+    background: #4D0D99;
+    color: white;
+    border: none;
+    font-size: 18px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add-btn:hover {
+    background: #3E0A7D;
+}
+
+/* Cards Container */
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* Individual Subject Cards */
+.card {
+    background: #C2A3E0;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.card h3 {
+    font-size: 20px;
+    color: #32086A;
+    text-align: center;
+}
+
+.card-content p {
+    color: #250556;
+    text-align: center;
+}
+
+/* Buttons */
+.btn {
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.edit-btn {
+    background: #8C54B6;
+    color: white;
+}
+
+.edit-btn:hover {
+    background: #4D0D99;
+}
+
+.delete-btn {
+    background: #E57373;
+    color: white;
+}
+
+.delete-btn:hover {
+    background: #C62828;
+}
+
+/* Chapter Header */
+.chapter-header {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.add-chapter-btn {
+    background: #3E0A7D;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add-chapter-btn:hover {
+    background: #250556;
+}
+
+/* Chapter Table */
+.chapter-table {
+    width: 100%;
+    margin-top: 15px;
+    border-collapse: collapse;
+}
+
+.chapter-table th {
+    background: #4D0D99;
+    color: white;
+    padding: 8px;
+}
+
+.chapter-table td {
+    background: #A87BCB;
+    color: white;
+    padding: 8px;
+    text-align: center;
+}
+
+.chapter-table tr:nth-child(even) {
+    background: #C2A3E0;
+}
+
+/* Modals */
+.modal-content {
+    background: #E3D5F5;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.modal-header {
+    background: #4D0D99;
+    color: white;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+.modal-header h5 {
+    font-size: 20px;
+}
+
+.modal-body {
+    padding: 15px;
+}
+
+/* Inputs */
+.input-group {
+    margin-bottom: 10px;
+}
+
+.input-group-text {
+    background: #A87BCB;
+    color: white;
+    border: none;
+}
+
+.form-control {
+    border: 1px solid #4D0D99;
+}
+
+/* Footer Styling */
+footer {
+    background: #32086A;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    border-top: 3px solid #4D0D99;
+}

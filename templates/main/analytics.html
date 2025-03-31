@@ -1,0 +1,271 @@
+{% extends 'macros/base.html' %}
+
+{% block style %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<!-- Flash Messages -->
+{% with messages = get_flashed_messages(with_categories=True) %}
+{% if messages %}
+    <div class="flash-container">
+        {% for category, message in messages[-1:] %}
+            <div class="alert alert-{{ category }} flash-message">
+                {{ message }}
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+{% endwith %}
+<!-- Admin Dashboard -->
+{% if current_user.role == 'admin' %}
+<div class="container mt-4">
+    <h2 class="mb-4">📊 Performance Overview</h2>
+
+    <!-- Admin Summary Cards -->
+    <div class="row">
+        <div class="col-md-3">
+            <div class="card text-white bg-danger mb-3">
+                <div class="card-header">Total Users</div>
+                <div class="card-body">
+                    <h3 class="card-title">{{ total_users }}</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-warning mb-3">
+                <div class="card-header">Total Quizzes</div>
+                <div class="card-body">
+                    <h3 class="card-title">{{ total_quizzes }}</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-info mb-3">
+                <div class="card-header">Total Attempts</div>
+                <div class="card-body">
+                    <h3 class="card-title">{{ total_attempts }}</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-success mb-3">
+                <div class="card-header">Average Score (%)</div>
+                <div class="card-body">
+                    <h3 class="card-title">{{ average_score }}%</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Additional Insights -->
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card mb-3">
+                <div class="card-header">🏆 Top Performing Users</div>
+                <div class="card-body">
+                    <ul class="list-group">
+                        {% for user in top_users %}
+                        <table>
+                            <h3 class="list-group-item d-flex justify-content-between align-items-center">
+                                <strong>{{ user[0] }}</strong> 
+                                <span class="badge bg-success">{{ user[1] }} Points</span>
+                            </h3>
+                        </table>
+                        
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card mb-3">
+                <div class="card-header">📈 Quiz Success Rate</div>
+                <div class="card-body">
+                    <canvas id="quizSuccessChart"></canvas>
+                </div>
+            </div>
+        </div>
+        <!-- User Growth Trend -->
+        <div class="col-md-4">
+            <div class="card mb-3">
+                <div class="card-header">📊 User Growth Over Time</div>
+                <div class="card-body">
+                    <canvas id="userGrowthChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        
+        </div>
+    </div>
+</div>
+
+<!-- User Dashboard -->
+{% elif current_user.role == 'user' %}
+<div class="container mt-4">
+    <h2 class="mb-4">📊 Performance Overview</h2>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card text-white bg-primary mb-3">
+                <div class="card-header">Total Quiz Attempts</div>
+                <div class="card-body">
+                    <h3 class="card-title">{{ total_attempts }}</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white bg-success mb-3">
+                <div class="card-header">Average Score (%)</div>
+                <div class="card-body">
+                    <h3 class="card-title">{{ average_score }}%</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white bg-warning mb-3">
+                <div class="card-header">Best Performing Subject</div>
+                <div class="card-body">
+                    <h3 class="card-title">{{ highest_subject }}</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-info mb-3">
+            <div class="card-header">Most Attempted Quiz</div>
+            <div class="card-body">
+                <h3 class="card-title">{{ most_attempted_quiz[0] if most_attempted_quiz else 'N/A' }}</h3>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-header">Highest Scoring Quiz</div>
+            <div class="card-body">
+                <h3 class="card-title">{{ highest_scoring_quiz[0] if highest_scoring_quiz else 'N/A' }}</h3>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card text-white bg-warning mb-3">
+            <div class="card-header">Total Quiz Questions</div>
+            <div class="card-body">
+                <h3 class="card-title">{{ total_questions }}</h3>
+            </div>
+        </div>
+    </div>
+    
+
+    <!-- Performance Charts -->
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card mb-3">
+                <div class="card-header">📊 Subject Comparison</div>
+                <div class="card-body">
+                    <canvas id="subjectComparisonChart"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card mb-3">
+                <div class="card-header">📈 Performance Trend</div>
+                <div class="card-body">
+                    <canvas id="quizPerformanceChart"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card mb-3">
+                <div class="card-header">📊 Quiz Success Rate</div>
+                <div class="card-body">
+                    <canvas id="quizSuccessChart"></canvas>
+                </div>
+            </div>
+        </div>        
+    </div>
+</div>
+
+{% endif %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        // ✅ Subject Comparison Chart (Bar Chart)
+        var subjectCtx = document.getElementById('subjectComparisonChart');
+        if (subjectCtx) {
+            new Chart(subjectCtx.getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: [{% for item in subject_comparison %} "{{ item[0] }}", {% endfor %}],
+                    datasets: [{
+                        label: 'Average Score',
+                        data: [{% for item in subject_comparison %} {{ item[1] | round(2) }}, {% endfor %}],
+                        backgroundColor: 'rgba(75, 192, 192, 0.5)',
+                    }]
+                }
+            });
+        }
+
+        // ✅ Quiz Success Rate Pie Chart
+        var quizSuccessCtx = document.getElementById('quizSuccessChart');
+        if (quizSuccessCtx) {
+            new Chart(quizSuccessCtx.getContext('2d'), {
+                type: 'pie',
+                data: {
+                    labels: ['Pass', 'Fail'],
+                    datasets: [{
+                        data: [{{ quiz_success_rate['pass'] }}, {{ quiz_success_rate['fail'] }}],
+                        backgroundColor: ['#4CAF50', '#FF5733']
+                    }]
+                }
+            });
+        }
+
+        // ✅ User Growth Over Time Chart (Line Chart)
+        var userGrowthCtx = document.getElementById('userGrowthChart');
+        if (userGrowthCtx) {
+            new Chart(userGrowthCtx.getContext('2d'), {
+                type: 'line',
+                data: {
+                    labels: [{% for date in user_growth %} "{{ date[0] }}", {% endfor %}],
+                    datasets: [{
+                        label: 'New Users',
+                        data: [{% for date in user_growth %} {{ date[1] }}, {% endfor %}],
+                        borderColor: '#36A2EB',
+                        fill: false
+                    }]
+                }
+            });
+        }
+
+        // ✅ Quiz Performance Trend Chart (Line Chart)
+        var quizPerformanceCtx = document.getElementById('quizPerformanceChart');
+        if (quizPerformanceCtx) {
+            new Chart(quizPerformanceCtx.getContext('2d'), {
+                type: 'line',
+                data: {
+                    labels: [{% for item in quiz_performance %} "{{ item[0].strftime('%Y-%m-%d') }}", {% endfor %}],
+                    datasets: [{
+                        label: 'Score Over Time',
+                        data: [{% for item in quiz_performance %} {{ item[1] }}, {% endfor %}],
+                        borderColor: '#FF5733',
+                        fill: false
+                    }]
+                }
+            });
+        }
+
+    });
+</script>
+{% endblock %}
+
+
+{% endblock %}

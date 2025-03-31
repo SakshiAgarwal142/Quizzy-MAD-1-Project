@@ -1,0 +1,356 @@
+/* 🌟 General Styling */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #F4ECFF; /* Soft pastel purple */
+    color: #250556; /* Deep Indigo */
+    margin: 0;
+    padding: 0;
+}
+
+/* 📌 Card Container */
+.user-card {
+    max-width: 1100px;
+    margin: 30px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0px 8px 15px rgba(50, 8, 106, 0.1);
+    color: #32086A;
+    transition: 0.3s ease-in-out;
+}
+
+.user-card:hover {
+    box-shadow: 0px 10px 30px rgba(50, 8, 106, 0.15);
+}
+
+/* 📌 Header Styling */
+.user-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #6A0DAD;
+    padding-bottom: 15px;
+}
+
+.user-header h2 {
+    font-weight: bold;
+    font-size: 26px;
+    text-align: center;
+    color: #32086A;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* 📌 Table Styling */
+.user-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.user-table th, .user-table td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #A87BCB;
+}
+
+.user-table th {
+    background: #4D0D99;
+    color: #FFFFFF;
+    font-size: 16px;
+}
+
+.user-table tr:nth-child(even) {
+    background: #EEE4FC;
+}
+
+.user-table tr:nth-child(odd) {
+    background: #F6F0FF;
+}
+
+.user-table tr:hover {
+    background: #DCCAF9;
+    transition: 0.2s ease-in-out;
+}
+
+/* 📌 Buttons */
+.btn {
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+}
+
+/* View Button */
+.btn.view {
+    background: #6A0DAD;
+    color: white;
+}
+
+.btn.view:hover {
+    background: #4D0D99;
+}
+
+/* Delete Button */
+.btn.delete {
+    background: #D9534F;
+    color: white;
+}
+
+.btn.delete:hover {
+    background: #C82333;
+}
+
+
+/* 📌 Stylish Modal */
+.modal-content {
+    border-radius: 12px;
+    box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+    background: #FFFFFF;
+    padding: 16px;
+}
+
+/* 📌 Modal Header */
+.modal-header {
+    background: #4D0D99;
+    color: white;
+    border-radius: 8px 8px 0 0;
+    padding: 12px;
+    width: 700px;
+}
+
+/* 📌 Form Fields */
+.form-control {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    border: 1px solid #CCCCCC;
+    border-radius: 5px;
+}
+
+
+
+/* Buttons */
+.btn {
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+}
+.submit {
+    background: #6a0dad;
+    color: white;
+    display: inline-block;
+}
+
+.btn.edit {
+    background-color: #6a0dad;
+    color: white;
+    border-radius: 8px;
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn.edit:hover {
+    background: #28a745;
+    color: white;
+}
+
+.btn.delete {
+    background-color: #d9534f;
+    color: white;
+    border-radius: 8px;
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn.delete:hover {
+    background: #dc3545;
+    color: white;
+}
+
+/* 🔹 Save Button */
+.save-btn {
+    background: #4D0D99; /* Deep Purple */
+    color: white;
+    padding: 10px 16px;
+    font-size: 14px;
+    border-radius: 8px;
+    transition: 0.3s ease-in-out;
+    white-space: nowrap;
+    display: inline-block;
+    border: none;
+}
+
+.save-btn:hover {
+    background: #8C54B6; /* Muted Violet */
+    transform: scale(1.05);
+}
+
+/* 🔹 Block Button */
+.block-btn {
+    background: #D9534F; /* Red */
+    color: white;
+    padding: 10px 16px;
+    font-size: 14px;
+    border-radius: 8px;
+    transition: 0.3s ease-in-out;
+    white-space: nowrap;
+    display: inline-block;
+    border: none;
+}
+
+.block-btn:hover {
+    background: #C82333;
+}
+
+/* 🔹 Unblock Button */
+.unblock-btn {
+    background: #FFC107; /* Yellow */
+    color: black;
+    padding: 10px 16px;
+    font-size: 14px;
+    border-radius: 8px;
+    transition: 0.3s ease-in-out;
+    white-space: nowrap;
+    display: inline-block;
+    border: none;
+}
+
+.unblock-btn:hover {
+    background: #E0A800;
+}
+
+
+/* Stylish Modal */
+.stylish-modal {
+    border-radius: 12px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    border: none;
+    background: #FAF3E0; /* Light background */
+}
+
+/* Card-Style Modal */
+.stylish-card {
+    border-radius: 12px;
+    box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+    border: none;
+    background: #FEFBF6; /* Soft beige background */
+    padding: 16px;
+    width: 500px;
+    margin: 30px auto; /* Center horizontally and push down slightly */
+    text-align: center;
+    position: relative;
+    margin-bottom: 100px;
+}
+
+/* Center the Modal Horizontally (Left-Right) */
+.modal-dialog {
+    display: flex;
+    justify-content: center; /* Center horizontally */
+    align-items: flex-start; /* Align to the top */
+    min-height: 20vh; /* Push modal slightly downward */
+    margin: auto;
+    
+}
+.modal-title {
+    font-size: 20px;
+    font-weight: bold;
+   
+}
+/* Modal Header */
+.stylish-card .modal-header {
+    background: #4D0D99;
+    color: white;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 18px;
+    margin-top: 10px;
+    width: 470px;
+    text-align: center;
+  
+}
+
+/* Close Button */
+.stylish-card .btn-close {
+ 
+    color: black;
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    font-size: 10px;
+  
+    width: 10px;
+    height: 10px;
+    display: flex;
+    justify-content: center;
+  
+    cursor: pointer;
+}
+
+/* Form Elements */
+.stylish-card .form-control {
+    border-radius: 8px;
+    padding: 8px;
+    border: 1px solid #C2A3E0;
+    width: 70%;
+}
+/* Input Group Styling */
+.input-group {
+    margin-bottom: 10px;
+    width: 270px;
+}
+
+/* Save Button */
+.save-btn {
+    background:#6a0dad	;
+    color: white;
+    padding: 10px 16px;
+    font-size: 14px;
+    border-radius: 8px;
+    transition: 0.3s ease-in-out;
+    width: 30%;
+    margin-top: 10px;
+    white-space: nowrap; /* Prevent text from wrapping */
+    padding: 10px 20px;  /* Adjust padding for better fit */
+    display: inline-block; /* Ensure it behaves properly */
+}
+
+.save-btn:hover {
+    background: #8c54b6;
+    color: white;
+    transform: scale(1.05);
+}
+
+.content-wrapper {
+    flex: 1; /* Takes up remaining space */
+   
+}
+/* 📌 Responsive Design */
+@media screen and (max-width: 768px) {
+    .user-card {
+        width: 90%;
+        padding: 20px;
+    }
+
+    .user-header h2 {
+        font-size: 22px;
+    }
+
+    .user-table th, .user-table td {
+        padding: 8px;
+    }
+
+    .btn {
+        padding: 6px 10px;
+        font-size: 14px;
+    }
+}

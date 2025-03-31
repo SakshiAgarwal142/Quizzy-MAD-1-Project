@@ -1,0 +1,101 @@
+{% extends 'macros/base.html' %}
+
+{% block base %}
+    
+{% endblock %}
+{% block style %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css')}}">
+    <style>
+    footer {
+        margin-top: auto;
+        text-align: center;
+        padding: 10px;
+        background: #4d0d99;
+        color: #fff;
+    }
+    
+    footer p {
+        font-size: 0.9rem;
+    }
+    
+    footer span {
+        color: red;
+    }
+    </style>
+
+{% endblock %} 
+
+{% block header %}{% endblock %}
+{% block search %}
+{% endblock %}
+{% block content %}
+    <div class="header"> 
+        <a href="/">
+            <img src="{{ url_for('static', filename='images/qui.jpg') }}" alt="Logo" class="logo">
+            <span class="site-title">Quizzy</span>
+        </a>
+        <form action="{{ url_for('logout') }}" method="POST">
+            {{ form.hidden_tag() }}
+            <button type="submit" class="logout">Logout</button>
+        </form>
+    </div> 
+     <!-- Sidebar -->
+    {% block sidebar %}
+        {% include 'partials/sidebar.html' %}
+    {% endblock %}  
+   
+    {% if current_user.role == 'admin' %}
+        <nav>
+            <h1>Admin Dashboard</h1>
+            <label for="menuToggle" class="menu-toggle">☰</label>
+        </nav>   
+        <!-- Background Image -->
+        <div class="background-container">
+            <!-- <img src="/static/back.jpg" alt="Background" class="background-image"> -->
+        </div>
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="image-container">
+                <img src="{{url_for('static', filename='images/admin.jpg')}}" alt="Admin">
+            </div>
+            <h2>Welcome, {{ username }} !!</h2>
+            <p>
+                Effortlessly manage your platform! Monitor performance, manage users, 
+                and dive deep into reports with ease. Your dashboard is your power tool.
+            </p>
+            <div class="hero-buttons">
+                <button class="explore">Explore Analytics</button>
+                <button class="manage">Manage Users</button>
+            </div>
+        </div>
+
+
+    {% elif current_user.role == 'user' %}
+        <nav>
+            <h1>User Dashboard</h1>
+            <label for="menuToggle" class="menu-toggle">☰</label>
+        </nav>
+    
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="image-container">
+                <img src="{{ url_for('static', filename='images/qq3.jpg') }}" alt="User" class="ig">
+            </div>
+            <h2>Welcome, {{ username }} !!</h2>
+            <p>
+                Ready to challenge yourself? Take quizzes, track your progress, 
+                and compete on the leaderboard. Keep learning and growing every day!
+            </p>
+            <div class="hero-buttons">
+                <button class="explore">Start a Quiz</button>
+                <button class="manage">View Leaderboard</button>
+            </div>
+        </div>
+
+    {% else %}
+        <p>Invalid role detected. please contact support.</p>
+    {% endif %}   
+
+{% endblock %}
+
+

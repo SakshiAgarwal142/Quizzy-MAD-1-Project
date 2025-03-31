@@ -1,0 +1,78 @@
+/* ✅ General Styles */
+body {
+    background-color: #E3D5F5; /* Lightest Tint */
+    font-family: 'Poppins', sans-serif;
+    color: #250556; /* Darkest Shade */
+  
+}
+
+/* ✅ Flash Message */
+.flash-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    position: fixed;
+    top: 10px;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+}
+
+.flash-message {
+    padding: 12px 18px;
+    border-radius: 6px;
+    font-size: 15px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* ✅ Main Content */
+.container {
+    max-width: 900px;
+    margin-left: 90px;
+    margin-right: 90px;
+    padding: 30px;
+    flex: 1;
+}
+
+/* ✅ Heading */
+h2 {
+    text-align: center;
+    font-weight: bold;
+    color: #3E0A7D; /* Darker Purple */
+    margin-top: 15px;
+    margin-bottom: 20px;
+}
+
+/* ✅ Table Styling */
+.table {
+    width: 100%;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.12);
+}
+
+.table th {
+    background: #4D0D99; /* Base Color */
+    color: white;
+    padding: 15px;
+    font-size: 16px;
+}
+
+.table tbody tr {
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.table tbody tr:hover {
+    background: #E3D5F5; /* Light Tint */
+    transform: scale(1.02);
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.table td {
+    padding: 18px;
+    font-size: 15px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
