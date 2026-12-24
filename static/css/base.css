@@ -1,9 +1,16 @@
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
         /* General Reset */
     * {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
         font-family: 'Poppins', sans-serif;
+    }
+
+    /* Hide the search/filter bar on pages that have no search controls */
+    body .content .search-filter-bar:not(:has(*)) {
+        display: none;
     }
 
     body {

@@ -27,27 +27,25 @@ def load_user(user_id):
 
 def create_admin():
     try:
-        print("Running create_admin function...")  # ✅ Add this to debug
         admin_exists = User.query.filter_by(role='admin').first()
         if not admin_exists:
-            print("No admin found, creating one...") 
             admin = User(
                 username='admin',
                 email='admin@localhost.com',
                 role='admin',
                 full_name='Admin',
-                qualification= None,
+                qualification=None,
                 dob=None
             )
             admin.set_password(os.getenv('ADMIN_PASSWORD', 'default_admin_pass'))
             db.session.add(admin)
             db.session.commit()
-            print('✅ Admin user created successfully!')
+            print('Admin user created successfully.')
         else:
-                print('⚠️ Admin already exists.')
+            print('Admin already exists.')
     except Exception as e:
-            db.session.rollback()
-            print(f"❌ Error creating admin: {e}")
+        db.session.rollback()
+        print(f"Error creating admin: {e}")
     
 with app.app_context():
     db.create_all()

@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+path/
+
+# Instance / local database backups (the demo database is committed)
+instance/*backup*.sqlite3
+instance/*.sqlite3-journal
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
