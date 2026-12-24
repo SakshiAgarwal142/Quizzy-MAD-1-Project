@@ -6,6 +6,10 @@ while learners browse quizzes, attempt them against a timer, and track their
 scores and progress over time. It was built for the IITM BS Modern Application
 Development I project.
 
+**Objective:** provide a single exam-preparation platform where an administrator
+manages the content for several courses and users take quizzes, track their
+performance, and prepare effectively, with every attempt recorded for analysis.
+
 ![Landing page](docs/screenshots/landing.png)
 
 ## Overview
@@ -37,7 +41,34 @@ and actions meant for it.
 - Database: SQLite with SQLAlchemy (Flask-SQLAlchemy)
 - Authentication: Flask-Login with session cookies and role checks
 - Forms and security: Flask-WTF and WTForms with CSRF protection
-- Frontend: Jinja2 templates, custom CSS, and Chart.js
+- Frontend: Jinja2 templates, Bootstrap 5 with custom CSS, Chart.js for the
+  analytics, and vanilla JavaScript for the quiz countdown timer
+
+## Data model
+
+The schema is defined with Flask-SQLAlchemy in `application/models.py`:
+
+- **User** - a unique username and email, a `role` of `user` or `admin`, a hashed
+  password, full name, qualification and date of birth. `is_admin` is derived
+  from the role.
+- **Subject** - a course area with a unique name and description; has many
+  chapters.
+- **Chapter** - belongs to a subject and groups quizzes; its quiz count is
+  computed on demand.
+- **Quiz** - belongs to a chapter, with a date, a time limit, total marks, and a
+  difficulty of Easy, Medium or Hard (enforced by a check constraint); has many
+  questions.
+- **Question** - belongs to a quiz; stores the statement, up to four options, and
+  the correct option (1 to 4, check-constrained).
+- **QuizAttempt** - one answered question within an attempt: it links a user,
+  quiz and question, records the selected option (or a written answer) and
+  whether it was correct.
+- **Score** - a user's result for a quiz, with the attempt timestamp and a total
+  score computed from their correct attempts.
+
+A subject has many chapters, a chapter has many quizzes, and a quiz has many
+questions; a user has many scores and quiz attempts. Deleting a parent cascades
+to its children.
 
 ## Screenshots
 
