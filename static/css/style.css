@@ -44,9 +44,9 @@ a:hover {
 
 /* ✅ General Styles */
 body {
-    background-color: #E3D5F5; /* Lightest Tint */
+    background-color: #F1EEFB; /* Lightest Tint */
     font-family: 'Poppins', sans-serif;
-    color: #250556; /* Darkest Shade */
+    color: #2E1065; /* Darkest Shade */
     margin: 0;
     padding: 0;
 }
@@ -68,8 +68,8 @@ body {
     border-radius: 8px;
     font-size: 16px;
     box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
-    background: linear-gradient(145deg, #F6A7D1, #E3D5F5); /* Subtle Gradient */
-    color: #250556; /* Darkest Shade */
+    background: linear-gradient(145deg, #F6A7D1, #F1EEFB); /* Subtle Gradient */
+    color: #2E1065; /* Darkest Shade */
     font-weight: 500;
     transition: transform 0.3s ease, opacity 0.3s ease-in-out;
 }
@@ -96,7 +96,7 @@ h2 {
     text-align: center;
     font-weight: 600;
     font-size: 2.5rem;
-    color: #3E0A7D; /* Darker Purple */
+    color: #5B21B6; /* Darker Purple */
     margin-top: 15px;
     margin-bottom: 30px;
 }
@@ -113,12 +113,12 @@ h2 {
 }
 
 .table th {
-    background: #4D0D99; /* Base Color (Deep Purple) */
+    background: #4C1D95; /* Base Color (Deep Purple) */
     color: #fff;
     padding: 18px 25px;
     font-size: 18px;
     text-align: left;
-    border-bottom: 2px solid #250556;
+    border-bottom: 2px solid #2E1065;
     letter-spacing: 0.5px;
     text-transform: uppercase;
     font-weight: bold;
@@ -129,7 +129,7 @@ h2 {
 }
 
 .table tbody tr:hover {
-    background: #E3D5F5; /* Lightest Tint */
+    background: #F1EEFB; /* Lightest Tint */
     transform: translateY(-5px);
     box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.1);
 }
@@ -139,7 +139,7 @@ h2 {
     font-size: 16px;
     text-align: left;
     border-bottom: 1px solid #ddd;
-    color: #5A2A8C; /* Soft Purple */
+    color: #6D28D9; /* Soft Purple */
 }
 
 .table td:last-child {
@@ -150,7 +150,7 @@ h2 {
 .btn {
     padding: 12px 25px;
     font-size: 16px;
-    background-color: #4D0D99; /* Base Color */
+    background-color: #4C1D95; /* Base Color */
     color: white;
     border: none;
     border-radius: 6px;
@@ -160,24 +160,24 @@ h2 {
 }
 
 .btn:hover {
-    background-color: #3E0A7D; /* Darker Purple */
+    background-color: #5B21B6; /* Darker Purple */
     transform: scale(1.05);
 }
 
 .btn-info {
-    background-color: #A87BCB; /* Lavender Shade */
+    background-color: #8B5CF6; /* Lavender Shade */
 }
 
 .btn-info:hover {
-    background-color: #8C54B6; /* Muted Violet */
+    background-color: #7C3AED; /* Muted Violet */
 }
 
 .btn-success {
-    background-color: #32086A; /* Deep Indigo */
+    background-color: #3B1680; /* Deep Indigo */
 }
 
 .btn-success:hover {
-    background-color: #3E0A7D; /* Darker Purple */
+    background-color: #5B21B6; /* Darker Purple */
 }
 
 /* ✅ Input Fields */
@@ -192,7 +192,7 @@ input, select, textarea {
 }
 
 input:focus, select:focus, textarea:focus {
-    border-color: #4D0D99; /* Focus Color */
+    border-color: #4C1D95; /* Focus Color */
     outline: none;
 }
 
@@ -204,25 +204,25 @@ input:focus, select:focus, textarea:focus {
 }
 
 .modal-header {
-    background-color: #4D0D99; /* Base Color */
+    background-color: #4C1D95; /* Base Color */
     color: white;
     border-top-left-radius: 12px;
     border-top-right-radius: 12px;
 }
 
 .modal-footer {
-    background-color: #F9F1FE; /* Light Tint */
+    background-color: #FAF8FF; /* Light Tint */
     border-bottom-left-radius: 12px;
     border-bottom-right-radius: 12px;
 }
 
 .modal-footer .btn {
-    background-color: #A87BCB; /* Lavender Shade */
+    background-color: #8B5CF6; /* Lavender Shade */
     color: white;
 }
 
 .modal-footer .btn:hover {
-    background-color: #8C54B6; /* Muted Violet */
+    background-color: #7C3AED; /* Muted Violet */
 }
 
 /* ✅ Responsive Adjustments */

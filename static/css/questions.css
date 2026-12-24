@@ -1,7 +1,7 @@
 /* ✅ General Styles */
 body {
     font-family: 'Poppins', sans-serif;
-    background: #E3D5F5; 
+    background: #F1EEFB; 
     margin: 0;
     padding: 0;
 }
@@ -39,7 +39,7 @@ body {
 
 /* ✅ Big Card Section (Glassmorphism Effect) */
 .big-card {
-    background: #C2A3E0; /* Glass Effect */
+    background: #E3DCF6; /* Glass Effect */
     backdrop-filter: blur(12px);
     border-radius: 12px;
     padding: 30px;
@@ -56,7 +56,7 @@ body {
 .subject-header h2 {
     font-size: 50px;
     font-weight: bold;
-    color: #4D0D99; /* Deep Purple */
+    color: #4C1D95; /* Deep Purple */
 }
 
 
@@ -87,17 +87,17 @@ body {
 
 .card-content h3 {
     font-size: 18px;
-    color: #3E0A7D; /* Darker Purple */
+    color: #5B21B6; /* Darker Purple */
     margin-bottom: 5px;
 }
 
 .card-content p {
     font-size: 14px;
-    color: #8C54B6; /* Muted Violet */
+    color: #7C3AED; /* Muted Violet */
 }
 .card-header h3 {
     font-size: 20px;
-    color: #3E0A7D; /* Darker Purple */
+    color: #5B21B6; /* Darker Purple */
     margin-bottom: -5px;
     margin-top: 18px;
     
@@ -112,7 +112,7 @@ body {
 .subject-header h2 {
     font-size: 26px;
     font-weight: bold;
-    color: #4D0D99;
+    color: #4C1D95;
 }
 
 /* ✅ Add Question Button */
@@ -122,7 +122,7 @@ body {
 }
 
 .btn-primary {
-    background: linear-gradient(to right, #6A11CB, #2575FC); /* Gradient Button */
+    background: linear-gradient(to right, #6D28D9, #2575FC); /* Gradient Button */
     border: none;
     padding: 10px 18px;
     border-radius: 6px;
@@ -134,7 +134,7 @@ body {
 }
 
 .btn-primary:hover {
-    background: linear-gradient(to right, #2575FC, #6A11CB);
+    background: linear-gradient(to right, #2575FC, #6D28D9);
 }
 
 /* ✅ Question Table */
@@ -150,11 +150,11 @@ body {
     text-align: center;
     font-size: 14px;
     font-weight: 600;
-    border-bottom: 1px solid #C2A3E0;
+    border-bottom: 1px solid #E3DCF6;
 }
 
 .question-table th {
-    background-color: #4D0D99;
+    background-color: #4C1D95;
     color: white;
 }
 
@@ -173,12 +173,12 @@ body {
 }
 
 .btn-edit {
-    background: #8C54B6;
+    background: #7C3AED;
     color: white;
 }
 
 .btn-edit:hover {
-    background: #6A11CB;
+    background: #6D28D9;
 }
 
 .btn-delete {
@@ -200,7 +200,7 @@ body {
 }
 
 .modal-header {
-    background-color: #4D0D99;
+    background-color: #4C1D95;
     color: white;
     border-top-left-radius: 10px;
     border-top-right-radius: 10px;
@@ -213,13 +213,13 @@ body {
 /* ✅ Input Fields */
 .form-control {
     border-radius: 6px;
-    border: 1px solid #C2A3E0;
+    border: 1px solid #E3DCF6;
     padding: 10px;
 }
 
 /* ✅ Save and Cancel Buttons */
 .save-btn {
-    background: linear-gradient(to right, #6A11CB, #2575FC);
+    background: linear-gradient(to right, #6D28D9, #2575FC);
     color: white;
     padding: 10px 16px;
     border: none;
@@ -229,7 +229,7 @@ body {
 }
 
 .save-btn:hover {
-    background: linear-gradient(to right, #2575FC, #6A11CB);
+    background: linear-gradient(to right, #2575FC, #6D28D9);
 }
 
 .cancel-btn {

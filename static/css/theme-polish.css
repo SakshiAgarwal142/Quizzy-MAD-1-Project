@@ -1,0 +1,146 @@
+/* =====================================================================
+   Quizzy theme polish
+   Loaded last on every page to give the whole app one consistent,
+   modern look (colours, buttons, tables, spacing). Presentation only:
+   no element names, IDs, form fields or routes are affected.
+   ===================================================================== */
+
+/* Remove the low-resolution decorative banner images for a cleaner look */
+.central-section,
+.central-image {
+    display: none !important;
+}
+
+/* ------- Consistent action buttons across every page ------- */
+.edit-btn,
+.btn.edit-btn,
+.btn-edit {
+    background-color: #6d28d9 !important;
+    color: #ffffff !important;
+    border: none !important;
+    padding: 7px 16px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    border-radius: 7px !important;
+    box-shadow: none !important;
+    transition: background-color 0.2s ease, transform 0.15s ease !important;
+}
+
+.edit-btn:hover,
+.btn.edit-btn:hover,
+.btn-edit:hover {
+    background-color: #5b21b6 !important;
+    transform: translateY(-1px) !important;
+}
+
+.delete-btn,
+.btn.delete-btn,
+.btn-delete {
+    background-color: #e23b53 !important;
+    color: #ffffff !important;
+    border: none !important;
+    padding: 7px 16px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    border-radius: 7px !important;
+    box-shadow: none !important;
+    transition: background-color 0.2s ease, transform 0.15s ease !important;
+}
+
+.delete-btn:hover,
+.btn.delete-btn:hover,
+.btn-delete:hover {
+    background-color: #c21d3b !important;
+    transform: translateY(-1px) !important;
+}
+
+/* Keep action buttons neatly inline inside table cells */
+td .edit-btn,
+td .delete-btn,
+td .btn-edit,
+td .btn-delete {
+    display: inline-block;
+    margin: 3px;
+    vertical-align: middle;
+}
+
+td form {
+    display: inline;
+    margin: 0;
+}
+
+/* ------- Consistent, readable data tables ------- */
+.quiz-table,
+.chapter-table,
+.user-table,
+.question-table {
+    border-collapse: collapse;
+    width: 100%;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.quiz-table th,
+.chapter-table th,
+.user-table th,
+.question-table th {
+    background: #4C1D95 !important;
+    color: #ffffff !important;
+    text-align: center;
+    padding: 12px 10px !important;
+    font-size: 13px !important;
+    letter-spacing: 0.3px;
+}
+
+.quiz-table td,
+.chapter-table td,
+.user-table td,
+.question-table td {
+    background: #ffffff !important;
+    color: #2E1065 !important;
+    text-align: center;
+    padding: 12px 10px !important;
+    font-size: 13px !important;
+    border-bottom: 1px solid #ece6f8 !important;
+    vertical-align: middle;
+}
+
+.quiz-table tbody tr:hover td,
+.chapter-table tbody tr:hover td,
+.user-table tbody tr:hover td,
+.question-table tbody tr:hover td {
+    background: #f6f2fd !important;
+}
+
+/* ------- Softer, consistent content cards ------- */
+.big-card {
+    background: #ffffff !important;
+    border: 1px solid #ece6f8 !important;
+    box-shadow: 0 10px 28px rgba(46, 16, 101, 0.10) !important;
+}
+
+/* Chapter / subject cards sit on the white panel, so tint them gently */
+.big-card .card,
+.cards-container .card {
+    background: #faf8ff !important;
+    border: 1px solid #ece6f8 !important;
+    box-shadow: 0 6px 16px rgba(46, 16, 101, 0.08) !important;
+}
+
+/* ------- Add buttons (+ Quiz / + Chapter / +) ------- */
+.add-quiz-btn,
+.add-btn,
+.button-subj {
+    background-color: #6d28d9 !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 7px !important;
+    font-weight: 600 !important;
+}
+
+.add-quiz-btn:hover,
+.add-btn:hover,
+.button-subj:hover {
+    background-color: #5b21b6 !important;
+}

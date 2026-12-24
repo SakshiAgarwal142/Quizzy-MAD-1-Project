@@ -1,7 +1,7 @@
 /* ✅ General Styles */
 body {
-    background-color: #E3D5F5; /* Lightest Tint */
-    color: #250556; /* Darkest Shade */
+    background-color: #F1EEFB; /* Lightest Tint */
+    color: #2E1065; /* Darkest Shade */
     font-family: 'Poppins', sans-serif;
     display: flex;
     flex-direction: column;
@@ -11,7 +11,7 @@ body {
 h2 {
     text-align: center;
     font-weight: bold;
-    color: #3E0A7D; /* Darker Purple */
+    color: #5B21B6; /* Darker Purple */
     margin-top: 10px;
     margin-bottom: 7px; /* Increased spacing */
 }
@@ -51,7 +51,7 @@ h4 {
 
 /* ✅ Quiz Header */
 .bg-light {
-    background-color: #C2A3E0 !important; /* Lighter Purple */
+    background-color: #E3DCF6 !important; /* Lighter Purple */
     padding: 20px;
     border-radius: 10px;
     text-align: center;
@@ -59,7 +59,7 @@ h4 {
 }
 
 .text-primary {
-    color: #4D0D99 !important; /* Base Color */
+    color: #4C1D95 !important; /* Base Color */
     font-weight: bold;
 }
 
@@ -71,8 +71,8 @@ h4 {
     font-weight: bold;
 }
 
-.bg-secondary { background-color: #8C54B6 !important; } /* Muted Violet */
-.bg-danger { background-color: #A87BCB !important; } /* Lavender Shade */
+.bg-secondary { background-color: #7C3AED !important; } /* Muted Violet */
+.bg-danger { background-color: #8B5CF6 !important; } /* Lavender Shade */
 .bg-success { background-color: #198754 !important; } /* Green */
 
 /* ✅ Question Card */
@@ -88,7 +88,7 @@ h4 {
 
 /* ✅ Radio Buttons */
 .form-check {
-    background: #E3D5F5; /* Lightest Tint */
+    background: #F1EEFB; /* Lightest Tint */
     padding: 10px;
     border-radius: 8px;
     margin: 10px 0;
@@ -96,7 +96,7 @@ h4 {
 }
 
 .form-check:hover {
-    background: #C2A3E0; /* Lighter Purple */
+    background: #E3DCF6; /* Lighter Purple */
 }
 
 .form-check-input {
@@ -106,7 +106,7 @@ h4 {
 /* ✅ Textarea Styling */
 textarea {
     width: 100%;
-    border: 2px solid #4D0D99;
+    border: 2px solid #4C1D95;
     border-radius: 5px;
     padding: 12px;
     resize: none;
@@ -131,11 +131,11 @@ textarea {
 
 #prev-btn {
     background: #bb9ddd; /* Light Purple */
-    color: #3E0A7D;
+    color: #5B21B6;
 }
 
 #next-btn {
-    background: #4D0D99; /* Base Color */
+    background: #4C1D95; /* Base Color */
     color: white;
     margin-right: 640px;
 }
@@ -145,7 +145,7 @@ textarea {
 }
 
 #next-btn:hover {
-    background: #3E0A7D; /* Darker Purple */
+    background: #5B21B6; /* Darker Purple */
 }
 
 

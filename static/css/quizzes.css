@@ -1,8 +1,8 @@
 /* ✅ General Styles */
 body {
     font-family: 'Poppins', sans-serif;
-    background-color: #E3D5F5; /* Lightest Tint */
-    color: #250556; /* Darkest Shade */
+    background-color: #F1EEFB; /* Lightest Tint */
+    color: #2E1065; /* Darkest Shade */
     margin: 0;
     padding: 0;
 }
@@ -33,7 +33,7 @@ body {
     border-radius: 8px;
     font-weight: 500;
     text-align: center;
-    background: #8C54B6; /* Muted Violet */
+    background: #7C3AED; /* Muted Violet */
     color: white;
     width: 50%;
     box-shadow: 0px 4px 10px rgba(37, 5, 86, 0.3);
@@ -41,7 +41,7 @@ body {
 
 /* ✅ Big Card Section */
 .big-card {
-    background: #C2A3E0;
+    background: #E3DCF6;
     border-radius: 12px;
     padding: 30px;
     margin: 30px auto;
@@ -58,7 +58,7 @@ body {
 .subject-header h2 {
     font-size: 24px;
     font-weight: bold;
-    color: #4D0D99; /* Deep Purple */
+    color: #4C1D95; /* Deep Purple */
 }
 
 /* ✅ Cards Container - Max 2 per row */
@@ -88,18 +88,18 @@ body {
 
 .card-content h3 {
     font-size: 18px;
-    color: #3E0A7D; /* Darker Purple */
+    color: #5B21B6; /* Darker Purple */
     margin-bottom: 5px;
 }
 
 .card-content p {
     font-size: 14px;
-    color: #8C54B6; /* Muted Violet */
+    color: #7C3AED; /* Muted Violet */
 }
 
 /* ✅ Add Quiz Button */
 .add-quiz-btn {
-    background-color: #4D0D99; /* Deep Purple */
+    background-color: #4C1D95; /* Deep Purple */
     color: white;
     border: none;
     padding: 10px 18px;
@@ -110,7 +110,7 @@ body {
 }
 
 .add-quiz-btn:hover {
-    background-color: #32086A; /* Deep Indigo */
+    background-color: #3B1680; /* Deep Indigo */
 }
 
 /* ✅ Quiz Table */
@@ -126,22 +126,22 @@ body {
     text-align: center;
     font-size: small;
     font-weight: 700;
-    border-bottom: 1px solid #C2A3E0; /* Lighter Purple */
+    border-bottom: 1px solid #E3DCF6; /* Lighter Purple */
 }
 
 .quiz-table th {
-    background-color: #4D0D99; /* Deep Purple */
+    background-color: #4C1D95; /* Deep Purple */
     color: white;
     font-weight: bold;
 }
 
 .quiz-table tr:hover {
-    background-color: #E3D5F5; /* Lightest Tint */
+    background-color: #F1EEFB; /* Lightest Tint */
 }
 
 /* ✅ Buttons */
 .edit-btn {
-    background-color: #A87BCB; /* Lavender Shade */
+    background-color: #8B5CF6; /* Lavender Shade */
     color: white;
     padding: 8px 14px;
     border: none;
@@ -151,7 +151,7 @@ body {
 }
 
 .edit-btn:hover {
-    background-color: #8C54B6; /* Muted Violet */
+    background-color: #7C3AED; /* Muted Violet */
 }
 
 .delete-btn {
@@ -175,7 +175,7 @@ body {
 }
 
 .modal-header {
-    background-color: #4D0D99; /* Deep Purple */
+    background-color: #4C1D95; /* Deep Purple */
     color: white;
     border-top-left-radius: 10px;
     border-top-right-radius: 10px;
@@ -191,20 +191,20 @@ body {
 }
 
 .input-group-text {
-    background: #4D0D99; /* Deep Purple */
+    background: #4C1D95; /* Deep Purple */
     color: white;
     border: none;
 }
 
 .form-control {
     border-radius: 6px;
-    border: 1px solid #C2A3E0; /* Lighter Purple */
+    border: 1px solid #E3DCF6; /* Lighter Purple */
     padding: 10px;
 }
 
 /* ✅ Save and Cancel Buttons */
 .save-btn {
-    background-color: #4D0D99; /* Deep Purple */
+    background-color: #4C1D95; /* Deep Purple */
     color: white;
     padding: 10px 16px;
     border: none;
@@ -213,7 +213,7 @@ body {
 }
 
 .save-btn:hover {
-    background-color: #32086A; /* Deep Indigo */
+    background-color: #3B1680; /* Deep Indigo */
 }
 
 .cancel-btn {
@@ -231,9 +231,9 @@ body {
 
 /* ✅ General Styles */
 body {
-    background-color: #E3D5F5; /* Lightest Tint */
+    background-color: #F1EEFB; /* Lightest Tint */
     font-family: 'Poppins', sans-serif;
-    color: #250556; /* Darkest Shade */
+    color: #2E1065; /* Darkest Shade */
     margin: 0;
     padding: 0;
 }
@@ -255,8 +255,8 @@ body {
     border-radius: 8px;
     font-size: 16px;
     box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
-    background: linear-gradient(145deg, #F6A7D1, #E3D5F5); /* Subtle Gradient */
-    color: #250556; /* Darkest Shade */
+    background: linear-gradient(145deg, #F6A7D1, #F1EEFB); /* Subtle Gradient */
+    color: #2E1065; /* Darkest Shade */
     font-weight: 500;
     transition: transform 0.3s ease, opacity 0.3s ease-in-out;
 }
@@ -283,7 +283,7 @@ h2 {
     text-align: center;
     font-weight: 600;
     font-size: 2.5rem;
-    color: #3E0A7D; /* Darker Purple */
+    color: #5B21B6; /* Darker Purple */
     margin-top: 15px;
     margin-bottom: 30px;
 }
@@ -300,12 +300,12 @@ h2 {
 }
 
 .table th {
-    background: #4D0D99; /* Base Color (Deep Purple) */
+    background: #4C1D95; /* Base Color (Deep Purple) */
     color: #fff;
     padding: 18px 25px;
     font-size: 18px;
     text-align: left;
-    border-bottom: 2px solid #250556;
+    border-bottom: 2px solid #2E1065;
     letter-spacing: 0.5px;
     text-transform: uppercase;
     font-weight: bold;
@@ -316,7 +316,7 @@ h2 {
 }
 
 .table tbody tr:hover {
-    background: #E3D5F5; /* Lightest Tint */
+    background: #F1EEFB; /* Lightest Tint */
     transform: translateY(-5px);
     box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.1);
 }
@@ -326,7 +326,7 @@ h2 {
     font-size: 16px;
     text-align: left;
     border-bottom: 1px solid #ddd;
-    color: #5A2A8C; /* Soft Purple */
+    color: #6D28D9; /* Soft Purple */
 }
 
 .table td:last-child {
@@ -337,7 +337,7 @@ h2 {
 .btn {
     padding: 12px 25px;
     font-size: 16px;
-    background-color: #4D0D99; /* Base Color */
+    background-color: #4C1D95; /* Base Color */
     color: white;
     border: none;
     border-radius: 6px;
@@ -347,24 +347,24 @@ h2 {
 }
 
 .btn:hover {
-    background-color: #3E0A7D; /* Darker Purple */
+    background-color: #5B21B6; /* Darker Purple */
     transform: scale(1.05);
 }
 
 .btn-info {
-    background-color: #A87BCB; /* Lavender Shade */
+    background-color: #8B5CF6; /* Lavender Shade */
 }
 
 .btn-info:hover {
-    background-color: #8C54B6; /* Muted Violet */
+    background-color: #7C3AED; /* Muted Violet */
 }
 
 .btn-success {
-    background-color: #32086A; /* Deep Indigo */
+    background-color: #3B1680; /* Deep Indigo */
 }
 
 .btn-success:hover {
-    background-color: #3E0A7D; /* Darker Purple */
+    background-color: #5B21B6; /* Darker Purple */
 }
 
 /* ✅ Input Fields */
@@ -379,7 +379,7 @@ input, select, textarea {
 }
 
 input:focus, select:focus, textarea:focus {
-    border-color: #4D0D99; /* Focus Color */
+    border-color: #4C1D95; /* Focus Color */
     outline: none;
 }
 
@@ -391,25 +391,25 @@ input:focus, select:focus, textarea:focus {
 }
 
 .modal-header {
-    background-color: #4D0D99; /* Base Color */
+    background-color: #4C1D95; /* Base Color */
     color: white;
     border-top-left-radius: 12px;
     border-top-right-radius: 12px;
 }
 
 .modal-footer {
-    background-color: #F9F1FE; /* Light Tint */
+    background-color: #FAF8FF; /* Light Tint */
     border-bottom-left-radius: 12px;
     border-bottom-right-radius: 12px;
 }
 
 .modal-footer .btn {
-    background-color: #A87BCB; /* Lavender Shade */
+    background-color: #8B5CF6; /* Lavender Shade */
     color: white;
 }
 
 .modal-footer .btn:hover {
-    background-color: #8C54B6; /* Muted Violet */
+    background-color: #7C3AED; /* Muted Violet */
 }
 
 /* ✅ Responsive Adjustments */
@@ -440,7 +440,7 @@ input:focus, select:focus, textarea:focus {
 }
 
 .modal-header {
-    background-color: #4D0D99;  /* Deep Purple */
+    background-color: #4C1D95;  /* Deep Purple */
     color: #fff;
     border-bottom: none;
     border-radius: 8px 8px 0 0;
@@ -461,7 +461,7 @@ input:focus, select:focus, textarea:focus {
 .quiz-card {
     border-radius: 8px;
     margin-bottom: 10px; /* Reduced vertical gap between cards */
-    background: linear-gradient(135deg, #C2A3E0, #E3D5F5); /* Lighter Purple to Lightest Tint */
+    background: linear-gradient(135deg, #E3DCF6, #F1EEFB); /* Lighter Purple to Lightest Tint */
     border: none;
 }
 
@@ -471,11 +471,11 @@ input:focus, select:focus, textarea:focus {
 
 .quiz-card h5.card-title {
     font-size: 1.1rem;
-    color: #3E0A7D;  /* Darker Purple */
+    color: #5B21B6;  /* Darker Purple */
 }
 
 .quiz-card p {
-    color: #32086A;  /* Deep Indigo */
+    color: #3B1680;  /* Deep Indigo */
 }
 
 .quiz-card ul {
@@ -485,7 +485,7 @@ input:focus, select:focus, textarea:focus {
 
 .quiz-card ul li {
     padding: 5px 0;
-    color: #8C54B6;  /* Muted Violet */
+    color: #7C3AED;  /* Muted Violet */
 }
 
 .modal-body {
@@ -557,4 +557,84 @@ input:focus, select:focus, textarea:focus {
     .flash-message {
         width: 80%;
     }
+}
+
+/* ===========================================================
+   Layout and button refinements (admin quiz management)
+   =========================================================== */
+
+/* One roomy chapter card per row so the 7-column table never
+   overflows and the action buttons stay on their row. */
+.big-card .cards-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+}
+
+.big-card .card {
+    width: 100%;
+    max-width: 980px;
+}
+
+.central-image {
+    height: 130px;
+    width: auto;
+    max-width: 360px;
+}
+
+/* Tidy table spacing */
+.quiz-table th,
+.quiz-table td {
+    padding: 12px 10px;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.quiz-table td:last-child {
+    white-space: nowrap;
+}
+
+/* Action buttons: compact, aligned, and clearly themed */
+.quiz-actions {
+    display: inline-flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.quiz-actions form {
+    display: inline;
+    margin: 0;
+}
+
+.quiz-table .btn,
+.quiz-table .edit-btn,
+.quiz-table .delete-btn {
+    padding: 7px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 7px;
+    box-shadow: none;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.quiz-table .edit-btn {
+    background-color: #6d28d9;
+    color: #fff;
+}
+
+.quiz-table .edit-btn:hover {
+    background-color: #5b21b6;
+    transform: translateY(-1px);
+}
+
+.quiz-table .delete-btn {
+    background-color: #e23b53;
+    color: #fff;
+}
+
+.quiz-table .delete-btn:hover {
+    background-color: #c21d3b;
+    transform: translateY(-1px);
 }
